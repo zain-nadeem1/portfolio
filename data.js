@@ -2,6 +2,7 @@
 const profile = {
   name: 'Zain Nadeem',
   brand: 'Zain',
+  photo: '', // Example: 'portrait.webp' in this folder. Leave blank for the ZN badge.
   role: 'Full-Stack Developer',
   available: 'Available for work',
   intro: 'I build fast, accessible web apps and turn complex problems into simple, thoughtful experiences.',

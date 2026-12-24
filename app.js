@@ -18,13 +18,25 @@ const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${pat
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const links = { GitHub:p.github, LinkedIn:p.linkedin, Email:'mailto:'+p.email, WhatsApp:'https://wa.me/'+p.phone.replace(/\D/g,'') }
 function socials(full=false){
-  return Object.entries(links).filter(([key])=>full||key!=='WhatsApp').map(([key,url])=>
+  return Object.entries(links).map(([key,url])=>
     `<a href="${esc(url)}" aria-label="${key}" title="${key}">${icon(key.toLowerCase())}${full?key:''}</a>`).join('')
 }
 document.title = p.name+' — '+p.role
-$('.brand span').textContent = p.brand
+$('.brand span').textContent = p.name
+$('.location').textContent = p.location
+if(p.photo){
+  const portrait=$('.portrait img')
+  portrait.onload=()=>portrait.classList.add('photo')
+  portrait.onerror=()=>{
+    portrait.onload=portrait.onerror=null
+    portrait.alt=''
+    portrait.src='zn.svg'
+  }
+  portrait.alt=p.name
+  portrait.src=p.photo
+}
 $('.availability span').textContent = p.available
-$('h1 em').textContent = p.brand
+$('h1 em').textContent = p.name
 $('.intro h2').textContent = p.role
 $('.intro p').textContent = p.intro
 $('.social').innerHTML = socials()

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 48">
+  <title>ZN</title>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".6">
+      <stop stop-color="#7bffdc"/><stop offset="1" stop-color="#46d4ff"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 5) skewX(-9)" fill="url(#ink)">
+    <path d="M0 0H33V6L10 31H25L19 38H0V31L22 7H0Z"/>
+    <path d="M26 38V19L34 10V38ZM36 0H42L56 25V0H64V38H55L36 6Z"/>
+  </g>
+</svg>
