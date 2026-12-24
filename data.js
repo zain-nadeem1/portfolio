@@ -2,7 +2,7 @@
 const profile = {
   name: 'Zain Nadeem',
   brand: 'Zain',
-  photo: '', // Example: 'portrait.webp' in this folder. Leave blank for the ZN badge.
+  photo: 'zain-nadeem.jpg', // Leave blank for the ZN badge.
   siteUrl: '', // Full HTTPS home URL once you have a public domain.
   role: 'Full-Stack Developer',
   available: 'Available for work',
