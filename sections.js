@@ -58,15 +58,20 @@ document.addEventListener('click',e=>{
   const button=e.target.closest('[data-sample]')
   if(button)toast(button.dataset.sample+' link unavailable for this sample. Add a URL in data.js.')
 })
+// Re-arm only above a section, so scrolling back up keeps the text still.
 const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  const element=entry.target
   if(entry.isIntersecting){
-    entry.target.classList.add('seen')
-    reveal.unobserve(entry.target)
+    element.classList.add('seen')
+  }else if(entry.boundingClientRect.top>=innerHeight*.94){
+    element.classList.remove('seen')
   }
-}))
+}),{rootMargin:'0px 0px -5% 0px'})
 function observeBlocks(){
-  $$('.block').forEach(el=>reveal.observe(el))
+  $$('.block, .job, .tiles article').forEach(el=>reveal.observe(el))
   function active(){
+    const range=document.documentElement.scrollHeight-innerHeight
+    $('header').style.setProperty('--progress',Math.min(1,Math.max(0,scrollY/(range||1))))
     const atEnd=window.innerHeight+scrollY>=document.documentElement.scrollHeight-3
     const current=atEnd?$('main section:last-child'):$$('main section').filter(s=>s.getBoundingClientRect().top<innerHeight*.38).pop()
     $$('nav a').forEach(a=>{

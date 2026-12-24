@@ -99,4 +99,14 @@ nav.open{max-height:calc(100dvh - 68px);overflow:auto}
 .actions svg{width:17px!important}#home{background-position:center bottom}.brand{font-size:22px}
 }
 @media(max-width:380px){.brand span{display:none}h1{font-size:13vw}}
+#halo{display:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  body,body a,body button{cursor:url("pointer.svg") 2 2,auto}
+  dialog{cursor:auto}
+  #halo{display:block;pointer-events:none;position:fixed;left:0;top:0;z-index:30;opacity:0;transition:opacity .15s,transform 80ms ease-out}
+  #halo.visible{opacity:1}
+  #halo:before{content:"";position:absolute;left:-14px;top:-14px;width:26px;height:26px;border-radius:50%;border:1px solid var(--mint);opacity:.45;transition:transform .2s,border-radius .2s,background .2s}
+  #halo.target:before{transform:scale(1.55) rotate(45deg);border-radius:34%;background:var(--glow)}
+  #halo.pressed:before{transform:scale(.65);background:var(--mint)}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
