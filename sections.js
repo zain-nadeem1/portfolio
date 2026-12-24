@@ -51,12 +51,58 @@ $$('.filters button').forEach(btn=>btn.onclick=()=>{
   $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
   $$('.job').forEach(j=>j.hidden=btn.textContent!=='All'&&j.dataset.type!==btn.textContent)
 })
-section(3,'Certificates',`<div class="tiles">${p.certificates.map(([title,org,date,url])=>`
-<article><small>${esc(date)}</small>
+// Each seal is drawn from a different winding of the same thread.
+function seal(i){
+  const turns=5+i%5
+  return `<svg class="seal" aria-hidden="true" viewBox="-55 -55 110 110">${Array.from({length:20},(_,j)=>
+    `<ellipse rx="${38+j*.58}" ry="${14+j*.5}" transform="rotate(${j*180/turns})"/>`).join('')}</svg>`
+}
+section(3,'Certificates',`<div class="tiles">${p.certificates.map(([title,org,date,url,skill],i)=>`
+<article>${seal(i)}<small>${esc(date)}</small>
 <h3>${esc(title)}</h3><p>${esc(org)}</p>
+${skill?`<a href="#skills" data-skill="${esc(skill)}">Explore ${esc(skill)} ${icon('down')}</a>`:''}
 ${action(url,'Credential','up')}</article>`).join('')}</div>`)
-section(4,'Skills',`<div class="tiles">${Object.entries(p.skills).map(([group,items],i)=>`
-<article><small>${icon(['terminal','github','menu'][i%3])}</small><h3>${esc(group)}</h3><div class="tags">${tags(items)}</div></article>`).join('')}</div>`)
+const usesSkill=(project,skill)=>[...project.stack,...(project.tools||[])].some(tool=>tool.toLowerCase()===skill.toLowerCase())
+section(4,'Skills',`<p class="guide">Pick a skill to see where I used it.</p>
+<div class="weave">
+  <div class="groups">${Object.entries(p.skills).map(([group,items])=>`
+    <div><h3>${esc(group)}</h3><div class="tags">${items.map(skill=>`<button data-skill="${esc(skill)}">${esc(skill)}</button>`).join('')}</div></div>`).join('')}
+  </div>
+  <svg class="threads" aria-hidden="true"></svg>
+  <div class="examples"><small role="status"></small>${p.projects.map((item,i)=>`<a href="#projects" data-project="${i}"><small>${number(i)}</small>${esc(item.name)}${icon('up')}</a>`).join('')}</div>
+</div>`)
+function connect(){
+  const field=$('.weave')
+  const svg=$('.threads')
+  if(!svg.clientWidth)return
+  const origin=field.getBoundingClientRect()
+  const button=$('.groups [aria-pressed=true]')
+  if(!button){svg.replaceChildren();return}
+  const start=button.getBoundingClientRect()
+  const left=start.left-origin.left+start.width/2,top=start.bottom-origin.top
+  const x=button.closest('.tags').getBoundingClientRect().right-origin.left+10,y=top+8
+  svg.innerHTML=$$('.examples a.match').map(a=>{
+    const end=a.getBoundingClientRect()
+    const u=end.left-origin.left-8,v=end.top-origin.top+end.height/2
+    return `<path pathLength="1" d="M${left} ${top} q0 8 8 8 H${x} C${x+(u-x)*.52} ${y} ${u-(u-x)*.52} ${v} ${u} ${v}"/><circle cx="${u}" cy="${v}" r="3"/>`
+  }).join('')
+}
+function highlight(skill){
+  $$('.groups button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skill===skill))
+  const results=$$('.examples a')
+  results.forEach((a,i)=>a.classList.toggle('match',usesSkill(p.projects[i],skill)))
+  const names=p.projects.filter(item=>usesSkill(item,skill)).map(item=>item.name)
+  $('.examples small').textContent=skill+' · '+(names.length?names.length+' project'+(names.length===1?'':'s'):'No featured projects')
+  $('.examples small').setAttribute('aria-label',skill+' · '+(names.join(', ')||'No featured projects'))
+  connect()
+}
+$$('[data-skill]').forEach(b=>b.onclick=()=>{
+  highlight(b.dataset.skill)
+  if(b.tagName==='A')$('.groups [aria-pressed=true]')?.focus({preventScroll:true})
+})
+$$('[data-project]').forEach(a=>a.onclick=()=>selectProject(Number(a.dataset.project)))
+highlight($('.groups button').dataset.skill)
+new ResizeObserver(connect).observe($('.weave'))
 document.body.insertAdjacentHTML('beforeend','<div class="toast" role="status"></div>')
 let toastTimer
 function toast(message){
