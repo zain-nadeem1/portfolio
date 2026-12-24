@@ -1,0 +1,61 @@
+const $ = s => document.querySelector(s)
+const $$ = s => [...document.querySelectorAll(s)]
+const p = profile
+const paths = {
+  up:'M5 19 19 5M5 5h14v14', down:'M12 3v18m-7-7 7 7 7-7',
+  download:'M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6',
+  left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',menu:'M3 6h18M3 12h18M3 18h18',
+  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+  moon:'M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z',
+  terminal:'M4 5l7 7-7 7m9 0h8', close:'M5 5l14 14M19 5 5 19',
+  pause:'M8 5v14M16 5v14', play:'M6 4v16l13-8Z',
+  email:'M2 5h20v14H2zM2 6l10 7 10-7',
+  linkedin:'M3 9h4v12H3zM5 3a2 2 0 1 0 0 4 2 2 0 1 0 0-4M11 9h3.5v2c2-4 7-3 7 2.5V21H18v-6c0-3.5-3.5-3.5-3.5 0v6H11Z',
+  github:'M9 22v-4c-4 1-4-2-6-2m12 6v-4q0-1.5-1-2c5-.5 7-3 7-6q0-2-2-4 1-2 0-4-2 0-4 1.5a12 12 0 0 0-6 0Q7 2 5 2q-1 2 0 4-2 2-2 4c0 3 2 5.5 7 6q-1 .5-1 2',
+  whatsapp:'M3 21l1-5a9.5 9.5 0 1 1 4 4ZM9 7q-3 1-1 5 2 4 7 5l2-2-3-2-1 1-3-3 1-1Z'
+}
+const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`
+const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const links = { GitHub:p.github, LinkedIn:p.linkedin, Email:'mailto:'+p.email, WhatsApp:'https://wa.me/'+p.phone.replace(/\D/g,'') }
+function socials(full=false){
+  return Object.entries(links).filter(([key])=>full||key!=='WhatsApp').map(([key,url])=>
+    `<a href="${esc(url)}" aria-label="${key}" title="${key}">${icon(key.toLowerCase())}${full?key:''}</a>`).join('')
+}
+document.title = p.name+' — '+p.role
+$('.brand span').textContent = p.brand
+$('.availability span').textContent = p.available
+$('h1 em').textContent = p.brand
+$('.intro h2').textContent = p.role
+$('.intro p').textContent = p.intro
+$('.social').innerHTML = socials()
+const sections = ['Home','Projects','Experience','Certificates','Skills','Contact']
+$('nav').innerHTML = sections.map(s=>`<a href="#${s.toLowerCase()}">${s}</a>`).join('')
+$('nav a').setAttribute('aria-current','location')
+$$('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))
+$('#shell').innerHTML=icon('terminal')
+function theme(light){
+  document.body.classList.toggle('light',light)
+  $('#theme').innerHTML=icon(light?'moon':'sun')
+  try{ localStorage.setItem('theme',light?'light':'dark') }catch{}
+  window.dispatchEvent(new Event('palette'))
+}
+let light=false
+try{ light=localStorage.getItem('theme')==='light' }catch{}
+theme(light)
+$('#theme').onclick=()=>theme(!document.body.classList.contains('light'))
+function menu(open){
+  $('nav').classList.toggle('open',open)
+  $('#menu').setAttribute('aria-expanded',open)
+  $('#menu').innerHTML=icon(open?'close':'menu')
+}
+$('#menu').onclick=()=>menu(!$('nav').classList.contains('open'))
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $('nav').classList.contains('open')){menu(false);$('#menu').focus()}
+})
+const cvText=[p.name,p.role,p.location,p.email,p.phone,p.github,p.linkedin,p.intro,'EXPERIENCE',
+  ...p.experience.map(row=>row.join(' | ')),'PROJECTS',
+  ...p.projects.map(x=>x.name+' — '+x.description+' '+x.stack.join(', ')),
+  'SKILLS',...Object.values(p.skills).flat(),'CERTIFICATES',...p.certificates.map(row=>row.slice(0,3).join(' | '))].join('\r\n')
+$('.cv').href=p.cv||URL.createObjectURL(new Blob([cvText],{type:'text/plain;charset=utf-8'}))
+$('.cv').download=p.cv?'':p.name+' CV.txt'

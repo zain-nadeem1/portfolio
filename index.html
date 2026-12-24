@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+<script defer src="art.js"></script>
+</head>
+<body>
+<a href="#home" class="skip">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M6 3H32L11 24H2L17 9H0ZM0 29l4-4h26l-5 5H0Z"/></svg><span></span></a>
+<nav id="nav" aria-label="Main"></nav>
+<div class="tools">
+<button id="theme" aria-label="Switch theme"></button>
+<button id="shell" aria-label="Open terminal" title="Terminal (Ctrl + K)"></button>
+<a class="outline talk" href="#contact">Let's talk <i data-i="up"></i></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><i data-i="menu"></i></button>
+</div>
+</div></header>
+<main>
+<section id="home" tabindex="-1">
+<div class="wrap hero">
+<div class="intro">
+<div class="availability"><b></b><span></span></div>
+<h1>Hi, I’m <em></em><span>.</span></h1>
+<h2></h2>
+<p></p>
+<div class="actions"><a class="primary" href="#projects">View projects <i data-i="down"></i></a>
+<a class="outline cv">Download CV <i data-i="download"></i></a></div>
+<div class="social"></div>
+</div>
+<div class="art"><canvas width="900" height="900" aria-hidden="true"></canvas>
+<div class="controls"><button id="prev" aria-label="Previous shape"><i data-i="left"></i></button><output></output><button id="next" aria-label="Next shape"><i data-i="right"></i></button><button id="pause" aria-label="Pause animation"></button></div>
+</div>
+<a class="scroll" href="#projects"><span></span> Scroll to explore</a>
+</div></section>
+</main>
+</body></html>
