@@ -1,0 +1,53 @@
+// Refresh the parts of the page read by crawlers that don't execute JavaScript.
+const fs = require('node:fs')
+const path = require('node:path')
+const p = require('./data.js')
+const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const title = p.name+' — '+p.role
+const description = [p.name+', '+p.role+'.', p.intro].join(' ')
+const url = p.siteUrl ? new URL(p.siteUrl) : null
+if(url && (url.protocol!=='https:' || url.username || url.password || url.hash || url.search)){
+  throw Error('Use a clean HTTPS homepage URL in siteUrl.')
+}
+const image = url && p.photo ? new URL(p.photo,url).href : undefined
+const accounts = [p.github,p.linkedin].filter(link=>link?.startsWith('https://')&&!/your-handle|your-username/.test(link))
+const schema = {
+  '@context':'https://schema.org',
+  '@type':'ProfilePage',
+  name:title,
+  url:url?.href,
+  mainEntity:{
+    '@type':'Person',
+    name:p.name,
+    jobTitle:p.role,
+    description:p.intro,
+    url:url?.href,
+    image,
+    sameAs:accounts.length ? accounts : undefined
+  }
+}
+const meta = [
+  '<title>'+escape(title)+'</title>',
+  '<meta name="description" content="'+escape(description)+'">',
+  '<meta name="author" content="'+escape(p.name)+'">',
+  '<meta property="og:type" content="profile">',
+  '<meta property="og:title" content="'+escape(title)+'">',
+  '<meta property="og:description" content="'+escape(description)+'">'
+]
+if(url)meta.push('<link rel="canonical" href="'+escape(url.href)+'">','<meta property="og:url" content="'+escape(url.href)+'">')
+if(image)meta.push('<meta property="og:image" content="'+escape(image)+'">')
+meta.push('<script type="application/ld+json">',JSON.stringify(schema,null,2).replaceAll('<','\\u003c'),'</script>')
+
+const filename=path.join(__dirname,'index.html')
+let html=fs.readFileSync(filename,'utf8')
+function replaceBetween(start,end,value){
+  const left=html.indexOf(start)
+  const right=html.indexOf(end,left+start.length)
+  if(left<0||right<0)throw Error('Cannot locate '+start)
+  html=html.slice(0,left+start.length)+value+html.slice(right)
+}
+replaceBetween('<!-- profile metadata -->','<!-- end profile metadata -->','\n'+meta.join('\n')+'\n')
+replaceBetween('<h1><em>','</em>',escape(p.name))
+replaceBetween('<h2>','</h2>',escape(p.role))
+replaceBetween('<p>','</p>',escape(p.intro))
+fs.writeFileSync(filename,html)

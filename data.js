@@ -3,13 +3,14 @@ const profile = {
   name: 'Zain Nadeem',
   brand: 'Zain',
   photo: '', // Example: 'portrait.webp' in this folder. Leave blank for the ZN badge.
+  siteUrl: '', // Full HTTPS home URL once you have a public domain.
   role: 'Full-Stack Developer',
   available: 'Available for work',
   intro: 'I build fast, accessible web apps and turn complex problems into simple, thoughtful experiences.',
   location: 'Karachi, Pakistan',
   email: 'hello@zain.example',
   phone: '+1 202 555 0148',
-  github: 'https://github.com/your-username',
+  github: 'https://github.com/zain-nadeem1',
   linkedin: 'https://www.linkedin.com/in/your-handle/',
   cv: '', // Optional path to a real PDF. Otherwise generate a text CV.
   endpoint: '', // Optional public POST endpoint accepting JSON
@@ -51,3 +52,6 @@ const profile = {
     'Tools & platforms': ['Git','Docker','AWS','Figma','Firebase','Flutter']
   }
 }
+
+// Also used by the optional static search metadata generator.
+if(typeof module!=='undefined')module.exports=profile

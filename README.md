@@ -6,7 +6,8 @@ Open `index.html` directly in a modern browser. No build, package installation, 
 
 Edit `data.js`, save and refresh. Use public information only. All visitors can read the JavaScript.
 
-- Set name, short brand name, role, availability, introduction, location, email, international phone number, GitHub and LinkedIn links. WhatsApp uses the digits from phone. The decorative Z mark is inline in index.html.
+- Set name, short brand name, role, availability, introduction, location, email, international phone number, GitHub and LinkedIn links. WhatsApp uses the digits from phone. The header and favicon use zn.svg.
+- Place a square photo beside index.html and set `photo: 'portrait.webp'` in data.js using the actual filename. The ZN badge remains if the picture is missing.
 - Each project has a category, title (name), status, description, stack, demo URL and source URL. Keep at least one project. Blank links show a sample notice. Use trusted HTTPS links.
 - Experience rows contain period, role, organization, Work or Volunteer, and description, in that order.
 - Certificate rows contain title, issuer, year and public credential URL. Skills are grouped by heading.
@@ -24,4 +25,10 @@ Use the arrows under the artwork to change shape and the adjacent button to paus
 - sections.js and sections.css implement the work, credentials and skills.
 - contact.js and contact.css handle contact, footer and terminal.
 
-Keep the repository private. Review the sample content, downloadable file and public links before any future publication.
+## Search and sharing
+
+After editing your profile, run `node sync-profile.cjs` in this directory. This updates the static HTML title, hero text, description, social previews and ProfilePage JSON-LD from data.js. The page still opens directly without Node. Check the generated changes with `git diff index.html`.
+
+Keep the repository private. Before any future publication, replace all sample claims and links. Set siteUrl to the exact HTTPS homepage, including the trailing slash for a folder, then rerun the command to add the canonical URL and absolute photo link. The script does not publish anything.
+
+Once you approve a public site, link it from your real profiles, verify the domain in Google Search Console and use URL Inspection to request indexing.
