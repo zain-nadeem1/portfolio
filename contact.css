@@ -1,5 +1,13 @@
 .contact{display:grid;grid-template-columns:1fr 1.15fr;gap:7%;overflow-wrap:anywhere}
 .contact p{margin:8px 0 24px}
+.email-line,.shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.email-line a{display:inline}
+#local{color:var(--mint);white-space:nowrap}
+#copy,.shortcuts button{padding:6px 10px;border:1px solid var(--line);color:var(--mint);font-size:13px;border-radius:9px}
+#copy:hover,.shortcuts button:hover{background:var(--glow);transform:translateY(-2px)}
+.shortcuts{padding:10px 18px 14px}
+.shortcuts:empty{display:none}
+.shortcuts button{min-height:38px}
 .channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0;max-width:384px}
 .channels a{font-size:16px;font-weight:600;min-height:64px}
 @media(max-width:400px){.channels a{font-size:14px;gap:7px}}

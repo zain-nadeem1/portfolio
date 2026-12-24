@@ -8,6 +8,7 @@ const profile = {
   available: 'Available for work',
   intro: 'I build fast, accessible web apps and turn complex problems into simple, thoughtful experiences.',
   location: 'Karachi, Pakistan',
+  timeZone: 'Asia/Karachi',
   email: 'hello@zain.example',
   phone: '+1 202 555 0148',
   github: 'https://github.com/zain-nadeem1',

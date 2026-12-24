@@ -8,21 +8,29 @@ Edit `data.js`, save and refresh. Use public information only. All visitors can 
 
 - Set name, short brand name, role, availability, introduction, location, email, international phone number, GitHub and LinkedIn links. WhatsApp uses the digits from phone. The header and favicon use zn.svg.
 - Place a square photo beside index.html and set `photo: 'portrait.webp'` in data.js using the actual filename. The ZN badge remains if the picture is missing.
-- Each project has a category, title (name), status, description, stack, demo URL and source URL. Keep at least one project. Blank links show a sample notice. Use trusted HTTPS links.
+- Each project has a category, title (name), status, description, stack, demo URL and source URL. Keep at least one project. Blank links show a sample notice. Use trusted HTTPS links. The skills diagram and terminal match both stack and optional tools, ignoring capitalization.
+- For a real project, set `image: 'project.webp'` to replace the interactive sample with your screenshot. Remove preview and its sample data for a text-only card. The optional notes array holds a challenge and your solution. Replace these fictional examples with accurate details.
+- The four examples run locally. The sprint sample uses a tasks list. The studio uses pairs of finish names and colors. The trail uses three stops with names and elevations. The build uses rows with the step name, uncached seconds and cached seconds.
 - Experience rows contain period, role, organization, Work or Volunteer, and description, in that order.
-- Certificate rows contain title, issuer, year and public credential URL. Skills are grouped by heading.
+- Certificate rows contain title, issuer, year, public credential URL and an optional related skill. Match the skill to a button label. Skills are grouped by heading. Keep at least one skill.
+- Set timeZone to your local IANA time zone or leave it empty to hide the clock.
 - Download CV builds a plain-text résumé from these fields. To replace it, put a public PDF next to index.html and set `cv: 'resume.pdf'`.
 - The default form opens the visitor’s email client. It never sends automatically. For delivery set endpoint to a public HTTPS URL that accepts a JSON POST with name, email and message. Serve the site over HTTP when testing. Allow the site origin and JSON preflight on the server if cross-origin. Validate input and limit spam on the server, use a fixed recipient, and return 2xx on success or an error status on failure. Keep mail credentials in server-side environment variables only.
 
 ## Controls
 
-Use the arrows under the artwork to change shape and the adjacent button to pause. The site starts with movement paused when reduced motion is requested. Open the terminal with the header button or Ctrl/Cmd + K. Type help, project 1, go skills, or cv. Arrow keys recall previous commands. Escape closes the panel. Only built-in portfolio commands run.
+Select the portrait to toggle the ZN signature. Click the sculpture or its arrows to change shape. The pause button stops drift and shape transitions. The site starts with movement paused when reduced motion is requested.
+
+Use the arrow keys on project selectors. Pick a skill to reveal matching projects, then select a project to open its card.
+
+Open the terminal with the header button or Ctrl/Cmd + K. Try `trace TypeScript`, `open 2`, `art Knot`, `go skills` or `help`. Tap suggestions to run commands. Tab completes a partial command. Arrow keys recall history and Escape closes the panel. Only built-in portfolio commands run.
 
 ## Files
 
 - index.html, app.js and style.css provide the shell, navigation, themes and introduction.
 - art.js draws procedural particles on a canvas.
 - sections.js and sections.css implement the work, credentials and skills.
+- previews.js and showcase.css render the interactive samples and project viewer.
 - contact.js and contact.css handle contact, footer and terminal.
 
 ## Search and sharing

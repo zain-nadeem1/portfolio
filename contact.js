@@ -1,6 +1,6 @@
 section(5,'Let’s talk',`<div class="contact">
-<div><h3>${esc(p.name)}</h3><p>${esc(p.location)}</p>
-<a href="mailto:${esc(p.email)}">${esc(p.email)}</a><br>
+<div><h3>${esc(p.name)}</h3><p>${esc(p.location)} <time id="local"></time></p>
+<div class="email-line"><a href="mailto:${esc(p.email)}">${esc(p.email)}</a><button id="copy">Copy email</button></div>
 <a href="tel:${esc(p.phone.replace(/[^+\d]/g,''))}">${esc(p.phone)}</a>
 <div class="channels">${socials(true)}</div></div>
 <form id="message">
@@ -9,6 +9,25 @@ section(5,'Let’s talk',`<div class="contact">
 <label>Message<textarea name="message" required rows="5" maxlength="1500"></textarea></label>
 <button class="primary">${p.endpoint?'Send message':'Create email draft'} ${icon('up')}</button>
 <p role="status">${p.endpoint?'':'Opens your email app. Review the draft and press Send there.'}</p></form></div>`)
+if(p.timeZone){
+  const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:p.timeZone})
+  const tick=()=>$('#local').textContent=' · '+clock.format(new Date())+' local'
+  tick()
+  setInterval(tick,15000)
+}
+$('#copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(p.email)
+    toast('Email address copied')
+  }catch{
+    const range=document.createRange()
+    range.selectNodeContents($('.email-line a'))
+    const selection=window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    toast('Email selected. Use Copy to save it.')
+  }
+}
 $('#message').onsubmit=async e=>{
   e.preventDefault()
   const form=e.currentTarget, fields=Object.fromEntries(new FormData(form))
@@ -38,6 +57,7 @@ document.body.insertAdjacentHTML('beforeend',`
 <dialog aria-label="Portfolio terminal">
 <div class="title">${icon('terminal')} Portfolio terminal<button aria-label="Close terminal">${icon('close')}</button></div>
 <div id="log" role="log"></div>
+<div class="shortcuts" aria-label="Suggested commands" role="group"></div>
 <form id="prompt"><label for="cmd">guest ~ $</label><input autofocus id="cmd" autocomplete="off" spellcheck="false" autocapitalize="none" aria-label="Terminal command"></form>
 </dialog>`)
 const terminal=$('dialog'), input=$('#cmd'), log=$('#log')
@@ -48,7 +68,7 @@ function print(text,accent=false){
   log.append(line)
   log.scrollTop=log.scrollHeight
 }
-print('Welcome to '+p.brand+'’s portfolio. Type help to see commands. Use ↑ and ↓ for history or Esc to close.')
+print('Welcome to '+p.brand+'’s portfolio. Type help or pick a command below. Tab completes a suggestion. ↑ and ↓ recall history. Esc closes this panel.')
 $('#shell').onclick=()=>{
   terminal.showModal()
   input.focus()
@@ -64,11 +84,30 @@ document.addEventListener('keydown',e=>{
 })
 const commands={
   help:()=>`about · projects · project <number>
+open <number> — try a project sample
+trace <skill> — find related projects
+art <shape> — ${shapes.join(' · ')}
 experience · certificates · skills · contact
 go <section> — jump to a section
 cv — download résumé
 theme — change colors
 clear · exit`,
+  trace:skill=>{
+    if(!skill)return 'Try trace '+Object.values(p.skills).flat()[0]
+    const matches=p.projects.map((item,i)=>usesSkill(item,skill)?number(i)+' '+item.name:'').filter(Boolean)
+    return matches.length?matches.join('\n')+'\nType open and a project number to explore.':'No matching projects. Type skills to see the list.'
+  },
+  open:n=>{
+    if(!p.projects[Number(n)-1])return 'Choose a project from 1 to '+p.projects.length
+    selectProject(Number(n)-1)
+    commands.go('projects')
+  },
+  art:name=>{
+    const index=shapes.findIndex(s=>s.toLowerCase()===name)
+    if(index<0)return 'Choose '+shapes.join(', ')
+    commands.go('home')
+    change(index-shape)
+  },
   about:()=>[p.name,p.role,p.available,p.intro,p.location].join('\n'),
   projects:()=>p.projects.map((x,i)=>number(i)+' '+x.name+' / '+x.category+' / '+x.status).join('\n'),
   project:n=>{
@@ -93,20 +132,48 @@ clear · exit`,
 }
 const historyList=[]
 let cursor=0
+const completions=[...Object.keys(commands),...sections.map(s=>'go '+s.toLowerCase()),
+  ...p.projects.map((_,i)=>'open '+(i+1)),...shapes.map(s=>'art '+s),
+  ...Object.values(p.skills).flat().map(skill=>'trace '+skill)]
+function suggest(){
+  const prefix=input.value.toLowerCase().trimStart()
+  const items=prefix?completions.filter(c=>c.toLowerCase().startsWith(prefix)).slice(0,4):
+    ['help','projects','trace '+Object.values(p.skills).flat()[0],'art Knot']
+  $('.shortcuts').innerHTML=items.map(c=>`<button>${esc(c)}</button>`).join('')
+}
+$('.shortcuts').onclick=e=>{
+  if(!e.target.matches('button'))return
+  input.value=e.target.textContent
+  input.focus()
+  $('#prompt').requestSubmit()
+}
+input.oninput=suggest
+suggest()
 input.onkeydown=e=>{
+  if(e.key==='Tab'&&!e.shiftKey&&input.value.trim()){
+    const next=$('.shortcuts button')?.textContent
+    if(next&&next.toLowerCase()!==input.value.toLowerCase()){
+      e.preventDefault()
+      input.value=next
+      suggest()
+    }
+    return
+  }
   if(!['ArrowUp','ArrowDown'].includes(e.key))return
   e.preventDefault()
   cursor=Math.min(historyList.length,Math.max(0,cursor+(e.key==='ArrowUp'?-1:1)))
   input.value=historyList[cursor]||''
+  suggest()
 }
 $('#prompt').onsubmit=e=>{
   e.preventDefault()
   const raw=input.value.trim()
   input.value=''
+  suggest()
   if(!raw)return
   cursor=historyList.push(raw)
   print('$ '+raw,true)
-  const [key,arg]=raw.toLowerCase().split(/\s+/)
-  const response=Object.hasOwn(commands,key)?commands[key](arg):'Unknown command. Type help.'
+  const [key,...args]=raw.toLowerCase().split(/\s+/)
+  const response=Object.hasOwn(commands,key)?commands[key](args.join(' ')):'Unknown command. Type help.'
   if(response)print(response)
 }
