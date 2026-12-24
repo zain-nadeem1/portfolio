@@ -54,7 +54,7 @@ p{color:var(--muted)}
 .social svg{width:23px!important;height:23px!important}
 .social:after{content:'';width:68px;height:1px;background:var(--line);margin-left:5px}
 .art{position:relative;aspect-ratio:1;width:100%;display:grid;place-items:center}
-canvas{width:116%;position:absolute;pointer-events:none;transition:opacity .3s}
+canvas{width:104%;position:absolute;pointer-events:none;transition:transform .4s}
 .controls{position:absolute;top:96%;gap:6px;color:var(--muted)}
 .controls button{border:1px solid var(--line);border-radius:50%;height:34px;width:34px}
 .controls button:hover{background:var(--glow);border-color:var(--mint)}
