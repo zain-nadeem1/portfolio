@@ -57,7 +57,10 @@ const profile = {
   certificates: [
     ['AWS Certified Developer – Associate','Amazon Web Services','2025','','AWS'],
     ['Meta Front-End Developer','Coursera','2024','','React'],
-    ['Responsive Web Design','freeCodeCamp','2023','','CSS']
+    ['Responsive Web Design','freeCodeCamp','2023','','CSS'],
+    ['GitHub Foundations','GitHub','2023','','Git'],
+    ['JavaScript Algorithms and Data Structures','freeCodeCamp','2023','','JavaScript'],
+    ['Introduction to Containers with Docker','IBM Skills Network','2022','','Docker']
   ],
   skills: {
     Frontend: ['TypeScript','JavaScript','React','Next.js','HTML','CSS'],
