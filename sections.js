@@ -16,17 +16,29 @@ function selectProject(i){
   const project=p.projects[i]
   $$('.picker button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
   card.style.setProperty('--hue',[165,245,195,290][i%4])
-  card.innerHTML=`<div class="detail">
+  card.innerHTML=`<div class="detail"><div>
   <small>${esc(project.category)} <b>·</b> ${esc(project.status)}</small>
   <h3>${esc(project.name)}</h3><p>${esc(project.description)}</p>
   <div class="tags">${tags(project.stack)}</div>
-  <div class="actions">${action(project.demo,'Live demo','up')}${action(project.source,'Source code','github')}</div>
-  </div>`
+  </div><div class="preview"></div></div>
+  ${project.notes?`<details><summary>Behind the build</summary>
+    <div><h4>Challenge</h4><p>${esc(project.notes[0])}</p><h4>My approach</h4><p>${esc(project.notes[1])}</p></div></details>`:''}
+  <div class="actions">${action(project.demo,'Live demo','up')}${action(project.source,'Source code','github')}</div>`
+  mountPreview(project,card.querySelector('.preview'))
 }
-$$('.picker button').forEach((b,i)=>b.onclick=()=>selectProject(i))
+$$('.picker button').forEach((b,i)=>{
+  b.onclick=()=>selectProject(i)
+  b.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(e.key))return
+    e.preventDefault()
+    const next=(i+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)+p.projects.length)%p.projects.length
+    $$('.picker button')[next].focus()
+    selectProject(next)
+  }
+})
 selectProject(0)
 card.onpointermove=e=>{
-  if(reduced.matches||e.pointerType==='touch')return
+  if(reduced.matches||e.pointerType==='touch'||e.target.closest('.preview,details,button,a'))return
   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
   card.style.transform='perspective(1100px) rotateY('+(x-.5)*9+'deg) rotateX('+(0.5-y)*9+'deg)'
   card.style.setProperty('--shine',x*100+'%')

@@ -17,21 +17,29 @@ const profile = {
   projects: [
     {
       category: 'Web app', name: 'Orbit', status: 'Live',
+      preview: 'sprint', tasks: ['Map sign-up flow','Build first-run tour','Test keyboard shortcuts','Invite pilot team'],
+      notes: ['Sprint reports went out of date as soon as the stand-up ended.', 'I used the same task records for the board and the progress chart. Checking off a task updates both views in one action.'],
       description: 'A shared workspace for remote teams. Orbit brings sprint planning, progress reports and team check-ins into one keyboard-friendly dashboard.',
       stack: ['Next.js', 'TypeScript', 'PostgreSQL'], demo: '', source: ''
     },
     {
       category: 'E-commerce', name: 'Forma Supply', status: 'Live',
+      preview: 'studio', finishes: [['Clay','#f59269'],['Lagoon','#57bcb7'],['Iris','#b39af2']],
+      notes: ['Customers wanted to compare finishes without losing their place in the catalog.', 'I separated the furniture silhouette from the finish layer. A swatch updates the preview in place and keeps the chosen variant in the basket.'],
       description: 'A furniture storefront with room-by-room collections, instant finish previews and a checkout that saves your basket across devices.',
       stack: ['React', 'Shopify', 'GraphQL'], demo: '', source: ''
     },
     {
       category: 'Mobile app', name: 'Trailnote', status: 'Beta',
+      preview: 'trail', stops: [['Pine trailhead','1,560 m'],['Glacier lake','1,920 m'],['North ridge','2,310 m']],
+      notes: ['A trail journal needs to work for hours without reception.', 'I stored pins locally with stable IDs, then queued uploads so a dropped connection could be retried without duplicating notes.'],
       description: 'An offline field journal for hikers. Pin photos to a route, record trail conditions and sync your trip when you get back online.',
       stack: ['Flutter', 'Dart', 'Firebase'], demo: '', source: ''
     },
     {
       category: 'Developer tool', name: 'Tracekit', status: 'Open source',
+      preview: 'build', steps: [['Install',48,8],['Bundle',22,19],['Test',31,30]],
+      notes: ['Developers had to scroll through thousands of log lines to explain a slow build.', 'I paired start and end events by step, then aligned two runs so the team could see where caching made a difference.'],
       description: 'A command-line tool that turns scattered build logs into a searchable timeline, helping developers find the step that slowed a release.',
       stack: ['Go', 'SQLite', 'Svelte'], demo: '', source: ''
     }
