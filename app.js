@@ -54,7 +54,19 @@ function theme(light){
 let light=false
 try{ light=localStorage.getItem('theme')==='light' }catch{}
 theme(light)
-$('#theme').onclick=()=>theme(!document.body.classList.contains('light'))
+$('#theme').onclick=()=>{
+  const update=()=>theme(!document.body.classList.contains('light'))
+  if(!document.startViewTransition||reduced.matches||$('dialog[open]'))return update()
+  const box=$('#theme').getBoundingClientRect()
+  const x=box.left+box.width/2,y=box.top+box.height/2
+  const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
+  const transition=document.startViewTransition(update)
+  transition.ready.then(()=>{
+    document.documentElement.animate({
+      clipPath:[0,r].map(radius=>'circle('+radius+'px at '+x+'px '+y+'px)')
+    },{duration:530,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'})
+  }).catch(()=>{}) // A second click can skip an in-flight transition.
+}
 function menu(open){
   $('nav').classList.toggle('open',open)
   $('#menu').setAttribute('aria-expanded',open)
