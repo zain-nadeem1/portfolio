@@ -40,7 +40,7 @@ $('h1 em').textContent = p.name
 $('.intro h2').textContent = p.role
 $('.intro p').textContent = p.intro
 $('.social').innerHTML = socials()
-const sections = ['Home','Projects','Experience','Certificates','Skills','Contact']
+const sections = ['Home','Projects','Experience','Education','Certificates','Skills','Contact']
 $('nav').innerHTML = sections.map(s=>`<a href="#${s.toLowerCase()}">${s}</a>`).join('')
 $('nav a').setAttribute('aria-current','location')
 $$('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))
@@ -86,8 +86,9 @@ document.addEventListener('focusin',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && $('nav').classList.contains('open')){menu(false);$('#menu').focus()}
 })
+const educationText=p.education.map(e=>[e.dates,e.program,e.school,e.subjects.join(', '),e.highlight].filter(Boolean).join(' | '))
 const cvText=[p.name,p.role,p.location,p.email,p.phone,p.github,p.linkedin,p.intro,'EXPERIENCE',
-  ...p.experience.map(row=>row.join(' | ')),'PROJECTS',
+  ...p.experience.map(row=>row.join(' | ')),'EDUCATION',...educationText,'PROJECTS',
   ...p.projects.map(x=>x.name+' — '+x.description+' '+x.stack.join(', ')),
   'SKILLS',...Object.values(p.skills).flat(),'CERTIFICATES',...p.certificates.map(row=>row.slice(0,3).join(' | '))].join('\r\n')
 $('.cv').href=p.cv||URL.createObjectURL(new Blob([cvText],{type:'text/plain;charset=utf-8'}))

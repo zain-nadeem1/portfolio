@@ -54,6 +54,20 @@ const profile = {
     ['2024 — Present', 'Web Development Mentor', 'Code Circle Karachi', 'Volunteer', 'Run monthly accessibility workshops and review first open-source contributions for a group of 18 students.'],
     ['2023 — 2025', 'Frontend Developer', 'Harbor Labs', 'Work', 'Created a React component library shared across three products and improved keyboard navigation throughout checkout.']
   ],
+  education: [
+    {
+      dates: '2023 — Present', program: 'BS Computer Science',
+      school: 'Harbor University, Karachi',
+      subjects: ['Algorithms', 'Databases', 'Machine learning'],
+      highlight: 'For a database systems course, I built a campus room scheduler that flags booking conflicts before a reservation is saved.'
+    },
+    {
+      dates: '2021 — 2023', program: 'Intermediate in Computer Science',
+      school: 'Crescent College, Karachi',
+      subjects: ['Mathematics', 'Computer science', 'Physics'],
+      highlight: 'I wrote my first C++ application to track book loans and overdue returns for a classroom library.'
+    }
+  ],
   certificates: [
     ['AWS Certified Developer – Associate','Amazon Web Services','2025','','AWS'],
     ['Meta Front-End Developer','Coursera','2024','','React'],

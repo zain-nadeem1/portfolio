@@ -1,4 +1,4 @@
-section(5,'Let’s talk',`<div class="contact">
+section(6,'Let’s talk',`<div class="contact">
 <div><h3>${esc(p.name)}</h3><p>${esc(p.location)} <time id="local"></time></p>
 <div class="email-line"><a href="mailto:${esc(p.email)}">${esc(p.email)}</a><button id="copy">Copy email</button></div>
 <a href="tel:${esc(p.phone.replace(/[^+\d]/g,''))}">${esc(p.phone)}</a>
@@ -87,7 +87,7 @@ const commands={
 open <number> — try a project sample
 trace <skill> — find related projects
 art <shape> — ${shapes.join(' · ')}
-experience · certificates · skills · contact
+experience · education · certificates · skills · contact
 go <section> — jump to a section
 cv — download résumé
 theme — change colors
@@ -116,6 +116,7 @@ clear · exit`,
     return [item.name,item.description,item.stack.join(', '),item.demo,item.source].filter(Boolean).join('\n')
   },
   experience:()=>p.experience.map(row=>row.join(' · ')).join('\n\n'),
+  education:()=>educationText.join('\n\n'),
   certificates:()=>p.certificates.map(row=>row.filter(Boolean).join(' · ')).join('\n'),
   skills:()=>Object.entries(p.skills).map(([key,list])=>key+' — '+list.join(', ')).join('\n'),
   contact:()=>[p.email,p.phone,p.github,p.linkedin,links.WhatsApp].join('\n'),

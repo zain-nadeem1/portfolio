@@ -91,7 +91,8 @@ output{min-width:122px;text-align:center;text-transform:uppercase}
 .scroll span{border:1px solid;width:16px;height:25px;border-radius:10px;display:flex;justify-content:center}
 .scroll span:before{content:'';width:2px;height:6px;background:var(--mint);margin-top:4px;animation:wheel 2s infinite}
 @keyframes wheel{75%,100%{opacity:0;transform:translateY(9px)}}
-@media(max-width:1150px){.wrap{width:90%}.tools{gap:5px}nav{gap:15px}.brand span{display:none}}
+@media(max-width:1320px){.wrap{width:90%}.tools{gap:5px}nav{gap:15px}}
+@media(max-width:1150px){.brand span{display:none}}
 @media(max-width:960px){
 #menu{display:flex}.brand span{display:inline}nav{display:none}nav.open{display:grid;position:absolute;top:100%;left:0;right:0;padding:22px;background:var(--surface);gap:5px;box-shadow:0 18px 26px #0002}
 .bar{height:68px}.hero{grid-template-columns:53% 47%}.actions{gap:10px}.actions a{padding:0 15px;font-size:14px}}

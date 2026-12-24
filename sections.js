@@ -51,13 +51,20 @@ $$('.filters button').forEach(btn=>btn.onclick=()=>{
   $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
   $$('.job').forEach(j=>j.hidden=btn.textContent!=='All'&&j.dataset.type!==btn.textContent)
 })
+section(3,'Education',`<div class="studies">${p.education.map(e=>`
+  <article>
+    <small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 9 12 4 23 9 12 14Z M5 11v6q7 5 14 0v-6 M23 9v7"/></svg>${esc(e.dates)}</small>
+    <h3>${esc(e.program)}</h3><p>${esc(e.school)}</p>
+    <div class="tags">${tags(e.subjects)}</div>
+    ${e.highlight?`<details><summary>Course project</summary><p>${esc(e.highlight)}</p></details>`:''}
+  </article>`).join('')}</div>`)
 // Each seal is drawn from a different winding of the same thread.
 function seal(i){
   const turns=5+i%5
   return `<svg class="seal" aria-hidden="true" viewBox="-55 -55 110 110">${Array.from({length:20},(_,j)=>
     `<ellipse rx="${38+j*.58}" ry="${14+j*.5}" transform="rotate(${j*180/turns})"/>`).join('')}</svg>`
 }
-section(3,'Certificates',`<div class="gallery" role="region" aria-roledescription="carousel" aria-label="Certificates">
+section(4,'Certificates',`<div class="gallery" role="region" aria-roledescription="carousel" aria-label="Certificates">
 <div class="gallery-tools">
   <button data-move="-1" aria-label="Move certificates left">${icon('left')}</button>
   <button class="autoplay"></button>
@@ -69,7 +76,7 @@ section(3,'Certificates',`<div class="gallery" role="region" aria-roledescriptio
 ${skill?`<a href="#skills" data-skill="${esc(skill)}">Explore ${esc(skill)} ${icon('down')}</a>`:''}
 ${action(url,'Credential','up')}</article>`).join('')}</div></div>`)
 const usesSkill=(project,skill)=>[...project.stack,...(project.tools||[])].some(tool=>tool.toLowerCase()===skill.toLowerCase())
-section(4,'Skills',`<p class="guide">Pick a skill to see where I used it.</p>
+section(5,'Skills',`<p class="guide">Pick a skill to see where I used it.</p>
 <div class="weave">
   <div class="groups">${Object.entries(p.skills).map(([group,items])=>`
     <div><h3>${esc(group)}</h3><div class="tags">${items.map(skill=>`<button data-skill="${esc(skill)}">${esc(skill)}</button>`).join('')}</div></div>`).join('')}
