@@ -57,11 +57,17 @@ function seal(i){
   return `<svg class="seal" aria-hidden="true" viewBox="-55 -55 110 110">${Array.from({length:20},(_,j)=>
     `<ellipse rx="${38+j*.58}" ry="${14+j*.5}" transform="rotate(${j*180/turns})"/>`).join('')}</svg>`
 }
-section(3,'Certificates',`<div class="tiles">${p.certificates.map(([title,org,date,url,skill],i)=>`
-<article>${seal(i)}<small>${esc(date)}</small>
+section(3,'Certificates',`<div class="gallery" role="region" aria-roledescription="carousel" aria-label="Certificates">
+<div class="gallery-tools">
+  <button data-move="-1" aria-label="Move certificates left">${icon('left')}</button>
+  <button class="autoplay"></button>
+  <button data-move="1" aria-label="Move certificates right">${icon('right')}</button>
+</div>
+<div class="tiles">${p.certificates.map(([title,org,date,url,skill],i)=>`
+<article aria-label="${i+1} of ${p.certificates.length}">${seal(i)}<small>${esc(date)}</small>
 <h3>${esc(title)}</h3><p>${esc(org)}</p>
 ${skill?`<a href="#skills" data-skill="${esc(skill)}">Explore ${esc(skill)} ${icon('down')}</a>`:''}
-${action(url,'Credential','up')}</article>`).join('')}</div>`)
+${action(url,'Credential','up')}</article>`).join('')}</div></div>`)
 const usesSkill=(project,skill)=>[...project.stack,...(project.tools||[])].some(tool=>tool.toLowerCase()===skill.toLowerCase())
 section(4,'Skills',`<p class="guide">Pick a skill to see where I used it.</p>
 <div class="weave">
@@ -126,7 +132,7 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
   }
 }),{rootMargin:'0px 0px -5% 0px'})
 function observeBlocks(){
-  $$('.block, .job, .tiles article').forEach(el=>reveal.observe(el))
+  $$('.block, .job').forEach(el=>reveal.observe(el))
   function active(){
     const range=document.documentElement.scrollHeight-innerHeight
     $('header').style.setProperty('--progress',Math.min(1,Math.max(0,scrollY/(range||1))))

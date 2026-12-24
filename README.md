@@ -23,6 +23,8 @@ Select the portrait to toggle the ZN signature. Click the sculpture or its arrow
 
 Use the arrow keys on project selectors. Pick a skill to reveal matching projects, then select a project to open its card.
 
+Certificates loop from left to right when the row is in view. Hover or focus a card to read it, or use the pause control. Drag, swipe, scroll horizontally, or use the arrow buttons and Left/Right keys. Reduced motion starts the carousel paused.
+
 Open the terminal with the header button or Ctrl/Cmd + K. Try `trace TypeScript`, `open 2`, `art Knot`, `go skills` or `help`. Tap suggestions to run commands. Tab completes a partial command. Arrow keys recall history and Escape closes the panel. Only built-in portfolio commands run.
 
 ## Files
