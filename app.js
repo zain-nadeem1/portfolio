@@ -48,8 +48,17 @@ function menu(open){
   $('#menu').setAttribute('aria-expanded',open)
   $('#menu').innerHTML=icon(open?'close':'menu')
 }
-$('#menu').onclick=()=>menu(!$('nav').classList.contains('open'))
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
+$('#menu').onclick=()=>{
+  const opening=!$('nav').classList.contains('open')
+  menu(opening)
+  if(opening)$('nav a').focus({preventScroll:true})
+}
+document.addEventListener('click',e=>{
+  if($('nav').classList.contains('open')&&!e.composedPath().includes($('#menu')))menu(false)
+})
+document.addEventListener('focusin',e=>{
+  if($('nav').classList.contains('open')&&!e.target.closest('nav,#menu'))menu(false)
+})
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && $('nav').classList.contains('open')){menu(false);$('#menu').focus()}
 })
