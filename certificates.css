@@ -5,7 +5,7 @@
   transition:transform .3s,border-color .3s;
 }
 .tiles:not(.dragging) article:is(:hover,:focus-within){transform:translateY(-4px);border-color:var(--mint)}
-.tiles h3{font-size:clamp(19px,1.55vw,24px);line-height:1.22;text-wrap:balance}
+.tiles h3{font-size:clamp(19px,1.55vw,24px);line-height:1.22;text-wrap:balance;min-height:2lh}
 .tiles p{font-size:14px;margin:8px 0 19px}
 .tiles p span{color:var(--mint);margin-inline:4px}
 .tiles .document{

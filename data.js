@@ -76,12 +76,11 @@ const profile = {
     }
   ],
   certificates: [
-    ['AWS Certified Developer – Associate','Amazon Web Services','2025','','AWS'],
-    ['Meta Front-End Developer','Coursera','2024','','React'],
-    ['Responsive Web Design','freeCodeCamp','2023','','CSS'],
-    ['GitHub Foundations','GitHub','2023','','Git'],
-    ['JavaScript Algorithms and Data Structures','freeCodeCamp','2023','','JavaScript'],
-    ['Introduction to Containers with Docker','IBM Skills Network','2022','','Docker']
+    ['IBM RAG and Agentic AI','IBM','2026','https://coursera.org/verify/professional-cert/05K9DKUMLC2R','','certificates/ibm-rag.jpg'],
+    ['Aspire Leaders Program','Aspire Institute','2026','','','certificates/aspire-leaders.jpg'],
+    ['Backend AI Engineering Internship','FlyRank Corp.','2026','https://internship.flyrank.ai/verify','','certificates/flyrank-internship.jpg'],
+    ['AI For Everyone','DeepLearning.AI','2026','https://coursera.org/verify/SRGMXX85V0T3','','certificates/ai-for-everyone.jpg'],
+    ['Global AI Hackathon Finalist','USAII','2026','','','certificates/usaii-finalist.jpg']
   ],
   skills: {
     Frontend: ['TypeScript','JavaScript','React','Next.js','HTML','CSS'],
