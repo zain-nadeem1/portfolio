@@ -6,7 +6,7 @@
 
 **Mobile & Web Developer · AI Engineer · Islamabad, Pakistan**
 
-[Explore the portfolio](https://zainnadeem.vercel.app/) · [Selected projects](https://zainnadeem.vercel.app/#projects) · [LinkedIn](https://www.linkedin.com/in/muhammad-zain-754a2b2aa/) · [Get in touch](https://zainnadeem.vercel.app/#contact)
+[Explore the portfolio](https://zainnadeem.vercel.app/) · [Selected projects](https://zainnadeem.vercel.app/#projects) · [LinkedIn](https://www.linkedin.com/in/zain-nadeem1) · [Get in touch](https://zainnadeem.vercel.app/#contact)
 
 [![Portfolio in dark mode with a cutout portrait, mint accents and navigation](docs/portfolio.png)](https://zainnadeem.vercel.app/)
 
@@ -93,4 +93,4 @@ For an adaptation, use your own portrait, logo, signature, CV, certificates, lin
 
 Keep the copyright notice, identify your changes and never present the original work as entirely your own. The [code license](LICENSE) excludes my identity, personal documents, images and branding. Linked projects have their own authors and terms.
 
-© 2026 Muhammad Zain Nadeem · [GitHub](https://github.com/zain-nadeem1) · [LinkedIn](https://www.linkedin.com/in/muhammad-zain-754a2b2aa/)
+© 2026 Muhammad Zain Nadeem · [GitHub](https://github.com/zain-nadeem1) · [LinkedIn](https://www.linkedin.com/in/zain-nadeem1)
