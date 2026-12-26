@@ -24,7 +24,7 @@ section(6,'Let’s talk',`<div class="contact">
 <label>Email address<input type="email" name="email" required autocomplete="email"></label>
 <label>Message<textarea name="message" required rows="5" maxlength="1500"></textarea></label>
 <button class="primary">${p.endpoint?'Send message':'Create email draft'} ${icon('up')}</button>
-<p role="status">${p.endpoint?'':'Opens your email app. Review the draft and press Send there.'}</p></form></div>`)
+<p role="status">${p.endpoint?'':p.email.endsWith('.example')?'Demo only. This draft uses a sample address and won’t reach Zain.':'Press Send in your email app to finish.'}</p></form></div>`)
 $$('.channel-photo img').forEach(img=>{
   img.onerror=()=>{img.onerror=null;img.src='zn.svg'}
   if(img.complete&&!img.naturalWidth)img.onerror()
@@ -63,7 +63,7 @@ $('#message').onsubmit=async e=>{
     return
   }
   if(!p.endpoint){
-    status.textContent='Send the draft from your email app. If it didn’t open, email '+p.email+' directly.'
+    status.textContent=p.email.endsWith('.example')?'Demo only. The sample address can’t receive messages.':'Send the draft from your email app. If it didn’t open, email '+p.email+' directly.'
     location.href='mailto:'+p.email+'?subject='+encodeURIComponent('Portfolio inquiry from '+fields.name)+'&body='+encodeURIComponent(fields.message+'\n\n'+fields.name+'\n'+fields.email)
     return
   }

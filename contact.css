@@ -31,10 +31,10 @@
   50%{translate:0 -3px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .channels a:nth-child(2){--phase:-1.3s}
-  .channels a:nth-child(3){--phase:-3.6s}
-  .channels a:nth-child(4){--phase:-2.4s}
-  .channels a::before,.channel-face{animation:channel-float 4.8s ease-in-out var(--phase,0s) infinite}
+  .channels a:nth-child(2){--phase:-.75s}
+  .channels a:nth-child(3){--phase:-2.1s}
+  .channels a:nth-child(4){--phase:-1.4s}
+  .channels a::before,.channel-face{animation:channel-float 2.8s ease-in-out var(--phase,0s) infinite}
   .channels a:is(:hover,:focus,:active)::before,
   .channels a:is(:hover,:focus,:active) .channel-face{animation-play-state:paused}
 }
@@ -98,7 +98,16 @@
   .channels a:is(:hover,:focus-visible,:active) .channel-face{transform:none}
   .channel-face::after{display:none}
 }
-#message{display:grid;gap:18px}
+#message{display:grid;gap:18px;color-scheme:dark}
+.light #message{color-scheme:light}
+/* Cover the browser's autofill paint without disabling saved suggestions. */
+#message :is(input,textarea):is(:autofill,:-webkit-autofill){
+  -webkit-text-fill-color:var(--ink);
+  caret-color:var(--ink);
+  box-shadow:inset 0 0 0 1000px var(--surface),0 0 25px var(--field-glow,transparent);
+  transition:none;
+}
+#message :is(input,textarea):focus{--field-glow:var(--glow)}
 label{font-weight:500;font-size:15px}
 input,textarea{display:block;width:100%;margin-top:6px;padding:12px 16px;background:var(--surface);color:inherit;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:16px;line-height:1.5;resize:vertical}
 #message button{justify-self:start}
