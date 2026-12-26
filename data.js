@@ -51,9 +51,16 @@ const profile = {
     }
   ],
   experience: [
-    ['2025 — Present', 'Full-Stack Developer', 'Northline Studio', 'Work', 'Built a booking platform for six clinics and cut appointment lookup time in half with a shared scheduling view.'],
-    ['2024 — Present', 'Web Development Mentor', 'Code Circle Karachi', 'Volunteer', 'Run monthly accessibility workshops and review first open-source contributions for a group of 18 students.'],
-    ['2023 — 2025', 'Frontend Developer', 'Harbor Labs', 'Work', 'Created a React component library shared across three products and improved keyboard navigation throughout checkout.']
+    [
+      'Nov 2026 — Present', 'Campus Ambassador', 'Aspire Institute', 'Volunteer',
+      'As a Campus Leader for Aspire Institute’s Pakistan Foundry, I promote the Aspire Leaders Program at COMSATS University Islamabad to help students develop their leadership skills.',
+      'Hybrid · Islamabad, Pakistan'
+    ],
+    [
+      'Jul 2026 — Sep 2026', 'Backend AI Engineering Intern', 'FlyRank AI', 'Work',
+      'I built REST APIs with FastAPI, integrated SQLite and PostgreSQL, and used Supabase for authentication. I also worked with Docker and web scraping. For my capstone, I developed an AI system that automatically tags images and matches them to relevant content.',
+      'Remote · Sarajevo, Bosnia and Herzegovina'
+    ]
   ],
   education: [
     {

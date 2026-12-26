@@ -45,8 +45,8 @@ card.onpointermove=e=>{
 }
 card.onpointerleave=()=>{card.style.transform='';card.style.removeProperty('--shine')}
 section(2,'Experience',`<div class="filters">${['All','Work','Volunteer'].map((x,i)=>`<button aria-pressed="${!i}">${x}</button>`).join('')}</div>
-${p.experience.map(([date,role,org,type,body])=>`<article class="job" data-type="${esc(type)}">
-  <small>${esc(date)}</small><div><h3>${esc(role)}</h3><strong>${esc(org)} · ${esc(type)}</strong><p>${esc(body)}</p></div></article>`).join('')}`)
+${p.experience.map(([date,role,org,type,body,location])=>`<article class="job" data-type="${esc(type)}">
+  <small>${esc(date)}${location?`<span>${esc(location)}</span>`:''}</small><div><h3>${esc(role)}</h3><strong>${esc(org)} · ${esc(type)}</strong><p>${esc(body)}</p></div></article>`).join('')}`)
 $$('.filters button').forEach(btn=>btn.onclick=()=>{
   $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
   $$('.job').forEach(j=>j.hidden=btn.textContent!=='All'&&j.dataset.type!==btn.textContent)
