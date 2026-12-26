@@ -13,7 +13,7 @@ Edit `data.js`, save and refresh. Use public information only. All visitors can 
 - The four examples run locally. The sprint sample uses a tasks list. The studio uses pairs of finish names and colors. The trail uses three stops with names and elevations. The build uses rows with the step name, uncached seconds and cached seconds.
 - Experience rows contain period, role, organization, Work or Volunteer, and description, in that order.
 - Education entries use dates, program, school, subjects and an optional course project highlight. Replace the sample entries in data.js to update the page, terminal and generated text CV together.
-- Certificate rows contain title, issuer, year, public credential URL and an optional related skill. Match the skill to a button label. Skills are grouped by heading. Keep at least one skill.
+- Certificate rows contain title, issuer, year, public credential URL, related skill and optional image path. For example, `['Web Design','Example Academy','2025','','CSS','certificates/design.webp']`. Place the image in the specified location. Missing images use labeled sample artwork. Set the fourth field to the public verification link when available. Match the skill to a button label. Skills are grouped by heading. Keep at least one skill.
 - Set timeZone to your local IANA time zone or leave it empty to hide the clock.
 - Download CV builds a plain-text résumé from these fields. To replace it, put a public PDF next to index.html and set `cv: 'resume.pdf'`.
 - The default form opens the visitor’s email client. It never sends automatically. For delivery set endpoint to a public HTTPS URL that accepts a JSON POST with name, email and message. Serve the site over HTTP when testing. Allow the site origin and JSON preflight on the server if cross-origin. Validate input and limit spam on the server, use a fixed recipient, and return 2xx on success or an error status on failure. Keep mail credentials in server-side environment variables only.
@@ -34,6 +34,7 @@ Open the terminal with the header button or Ctrl/Cmd + K. Try `trace TypeScript`
 - art.js loads on demand to draw still particle illustrations inside the terminal.
 - sections.js and sections.css implement the work, credentials and skills.
 - previews.js and showcase.css render the interactive samples and project viewer.
+- certificates.js and certificates.css handle the carousel, sample artwork and zoomable viewer. Click an image to open it, use Left/Right to browse and Escape to return.
 - contact.js and contact.css handle contact, footer and terminal.
 
 ## Search and sharing

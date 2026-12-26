@@ -60,13 +60,13 @@ $('#message').onsubmit=async e=>{
 }
 document.body.insertAdjacentHTML('beforeend',`
 <footer class="wrap"><span>© ${new Date().getFullYear()} ${esc(p.name)}</span><a href="#home">Back to top ↑</a></footer>
-<dialog aria-label="Portfolio terminal">
+<dialog id="terminal" aria-label="Portfolio terminal">
 <div class="title">${icon('terminal')} Portfolio terminal<button aria-label="Close terminal">${icon('close')}</button></div>
 <div id="log" role="log"></div>
 <div class="shortcuts" aria-label="Suggested commands" role="group"></div>
 <form id="prompt"><label for="cmd">guest ~ $</label><input autofocus id="cmd" autocomplete="off" spellcheck="false" autocapitalize="none" aria-label="Terminal command"></form>
 </dialog>`)
-const terminal=$('dialog'), input=$('#cmd'), log=$('#log')
+const terminal=$('#terminal'), input=$('#cmd'), log=$('#log')
 function print(text,accent=false){
   const line=document.createElement('div')
   line.textContent=text
@@ -83,6 +83,7 @@ $('.title button').onclick=()=>terminal.close()
 terminal.onclick=e=>{if(e.clientX<terminal.getBoundingClientRect().left)terminal.close()}
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+    if($('#certificate-viewer[open]'))return
     e.preventDefault()
     if(terminal.open)terminal.close()
     else $('#shell').click()
@@ -135,7 +136,7 @@ clear · exit`,
   },
   experience:()=>p.experience.map(row=>row.join(' · ')).join('\n\n'),
   education:()=>educationText.join('\n\n'),
-  certificates:()=>p.certificates.map(row=>row.filter(Boolean).join(' · ')).join('\n'),
+  certificates:()=>p.certificates.map(row=>row.slice(0,5).filter(Boolean).join(' · ')).join('\n'),
   skills:()=>Object.entries(p.skills).map(([key,list])=>key+' — '+list.join(', ')).join('\n'),
   contact:()=>[p.email,p.phone,p.github,p.linkedin,links.WhatsApp].join('\n'),
   theme:()=>$('#theme').click(),

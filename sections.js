@@ -58,12 +58,6 @@ section(3,'Education',`<div class="studies">${p.education.map(e=>`
     <div class="tags">${tags(e.subjects)}</div>
     ${e.highlight?`<details><summary>Course project</summary><p>${esc(e.highlight)}</p></details>`:''}
   </article>`).join('')}</div>`)
-// Each seal is drawn from a different winding of the same thread.
-function seal(i){
-  const turns=5+i%5
-  return `<svg class="seal" aria-hidden="true" viewBox="-55 -55 110 110">${Array.from({length:20},(_,j)=>
-    `<ellipse rx="${38+j*.58}" ry="${14+j*.5}" transform="rotate(${j*180/turns})"/>`).join('')}</svg>`
-}
 section(4,'Certificates',`<div class="gallery" role="region" aria-roledescription="carousel" aria-label="Certificates">
 <div class="gallery-tools">
   <button data-move="-1" aria-label="Move certificates left">${icon('left')}</button>
@@ -71,10 +65,13 @@ section(4,'Certificates',`<div class="gallery" role="region" aria-roledescriptio
   <button data-move="1" aria-label="Move certificates right">${icon('right')}</button>
 </div>
 <div class="tiles">${p.certificates.map(([title,org,date,url,skill],i)=>`
-<article aria-label="${i+1} of ${p.certificates.length}">${seal(i)}<small>${esc(date)}</small>
-<h3>${esc(title)}</h3><p>${esc(org)}</p>
+<article aria-label="${i+1} of ${p.certificates.length}">
+<h3>${esc(title)}</h3><p>${esc(org)} <span>·</span> ${esc(date)}</p>
+<button class="document" aria-haspopup="dialog" aria-label="Enlarge ${esc(title)}"><img alt="" draggable="false"><span>${icon('up')}</span></button>
+<div class="cert-actions">
 ${skill?`<a href="#skills" data-skill="${esc(skill)}">Explore ${esc(skill)} ${icon('down')}</a>`:''}
-${action(url,'Credential','up')}</article>`).join('')}</div></div>`)
+${url?action(url,'Credential','up'):`<button class="outline enlarge" aria-haspopup="dialog">View ${icon('up')}</button>`}
+</div></article>`).join('')}</div></div>`)
 const usesSkill=(project,skill)=>[...project.stack,...(project.tools||[])].some(tool=>tool.toLowerCase()===skill.toLowerCase())
 section(5,'Skills',`<p class="guide">Pick a skill to see where I used it.</p>
 <div class="weave">

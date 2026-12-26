@@ -73,11 +73,6 @@ h2 small{vertical-align:middle;margin-right:12px}
   #certificates h2{padding:0;margin-bottom:14px}
   .gallery-tools{position:static;margin-bottom:8px}
 }
-.tiles article{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,2.5vw,40px);transition:transform .3s,border-color .3s}
-.tiles article:hover{transform:translateY(-5px);border-color:var(--mint)}
-.tiles h3{margin-top:20px}
-.tiles p{margin:10px 0 28px}
-.tiles .outline{min-height:42px;margin-top:auto;padding:0 15px}
 .toast{position:fixed;bottom:30px;left:50%;width:max-content;max-width:90%;transform:translate(-50%,150%);opacity:0;transition:.3s;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 20px;z-index:9}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){
@@ -92,16 +87,6 @@ h2 small{vertical-align:middle;margin-right:12px}
 .block h2{margin-bottom:28px}h2 small{display:block;margin-bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){#feature{transform:none}}
-.tiles article{position:relative;isolation:isolate;background:radial-gradient(circle at top right,var(--blue),transparent 72%),var(--surface)}
-.tiles svg.seal{width:86px;height:86px;position:absolute;top:12px;right:16px;color:var(--mint);stroke-width:1;transition:transform .85s;opacity:.85;z-index:-1}
-.tiles article:nth-child(3n+2) .seal{color:#859cff}
-.tiles article:nth-child(3n) .seal{color:#ad84fa}
-.tiles article:is(:hover,:focus-within) .seal{transform:rotate(60deg) scale(1.09)}
-.tiles h3{margin-top:60px}
-.tiles a[data-skill]{font-size:15px;color:var(--mint);margin:auto 0 18px}
-.tiles a[data-skill] svg{width:16px}
-.tiles a[data-skill]:hover svg{transform:translateY(4px)}
-.tiles .outline{margin:0}
 .guide{margin-top:-16px;margin-bottom:32px;font-size:18px}
 .weave{display:grid;grid-template-columns:45% 34%;justify-content:space-between;align-items:center;position:relative}
 #skills.seen .weave{animation:swipeRight .6s backwards}
