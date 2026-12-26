@@ -111,9 +111,9 @@ p{color:var(--muted)}
 .social{margin-top:30px;gap:14px}
 .social a{width:56px;height:56px}
 .social a{--accent:#98edff;position:relative;isolation:isolate;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-:is(.social,.channels) a[aria-label=GitHub]{--accent:#c2acff}
-:is(.social,.channels) a[aria-label=LinkedIn]{--accent:#77baff}
-:is(.social,.channels) a[aria-label=WhatsApp]{--accent:#65f3ac}
+.social a[aria-label=GitHub]{--accent:#c2acff}
+.social a[aria-label=LinkedIn]{--accent:#77baff}
+.social a[aria-label=WhatsApp]{--accent:#65f3ac}
 .social a::before{content:"";position:absolute;inset:0;background:var(--accent);z-index:-1;clip-path:circle(0 at 50% 110%);transition:clip-path .42s cubic-bezier(.2,.75,.3,1)}
 .social a:is(:hover,:focus-visible)::before{clip-path:circle(125% at 50% 110%)}
 .social a:is(:hover,:focus-visible){color:#091421;transform:translateY(-4px);box-shadow:0 9px 24px color-mix(in srgb,var(--accent) 20%,transparent)}

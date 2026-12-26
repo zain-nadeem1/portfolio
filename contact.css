@@ -14,7 +14,7 @@
 }
 /* The link stays still so tilting the surface never moves the hit area. */
 .channels a{
-  --accent:#64f0d2;--depth:#182533;
+  --depth:#182533;
   --tilt:rotate(-18deg) skewX(20deg) scale(.89,.83);
   --spring:.52s cubic-bezier(.2,.85,.25,1.17);
   position:relative;height:clamp(108px,29cqw,156px);border-radius:16px;
@@ -26,18 +26,30 @@
 .channels a[aria-label=WhatsApp]{--brand:#25d366;--edge:#1ab858;--label:#042812}
 .channels a[aria-label=LinkedIn]{--brand:#0a66c2;--edge:#00488f}
 .channels a[aria-label=GitHub]{--brand:#48515c;--edge:#24292f}
+@keyframes channel-float{
+  0%,100%{translate:0 3px}
+  50%{translate:0 -3px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .channels a:nth-child(2){--phase:-1.3s}
+  .channels a:nth-child(3){--phase:-3.6s}
+  .channels a:nth-child(4){--phase:-2.4s}
+  .channels a::before,.channel-face{animation:channel-float 4.8s ease-in-out var(--phase,0s) infinite}
+  .channels a:is(:hover,:focus,:active)::before,
+  .channels a:is(:hover,:focus,:active) .channel-face{animation-play-state:paused}
+}
 .channels a::before,.channel-face{
   position:absolute;width:96%;height:55%;border-radius:14px;
   pointer-events:none;transform:var(--tilt);transition:transform var(--spring),box-shadow .35s,opacity .35s;
 }
 .channels a::before{
   content:"";background:var(--depth);transform:translateY(12px) var(--tilt);
-  border:1px solid var(--line);box-shadow:0 14px 24px #0002;
+  border:1px solid color-mix(in srgb,var(--brand) 55%,var(--depth));box-shadow:0 14px 24px #0002;
 }
 .channel-face{
   display:flex;align-items:center;justify-content:center;gap:clamp(6px,2cqw,12px);
-  background:linear-gradient(110deg,var(--surface),color-mix(in srgb,var(--accent) 9%,var(--surface)));
-  border:1px solid color-mix(in srgb,var(--accent) 33%,var(--surface));
+  background:linear-gradient(110deg,var(--surface),color-mix(in srgb,var(--brand) 9%,var(--surface)));
+  border:1px solid var(--brand);
   box-shadow:0 4px var(--depth),0 7px var(--depth);
   isolation:isolate;overflow:clip;white-space:nowrap;
 }
@@ -50,8 +62,7 @@
   background:linear-gradient(110deg,transparent 35%,#fff8 50%,transparent 65%);
   transform:translateX(-100%);
 }
-.channel-face svg{flex:none;width:clamp(22px,6cqw,32px);height:clamp(22px,6cqw,32px);color:var(--accent)}
-.light .channel-face svg{color:color-mix(in srgb,var(--accent) 48%,#071327)}
+.channel-face svg{flex:none;width:clamp(22px,6cqw,32px);height:clamp(22px,6cqw,32px);color:var(--brand)}
 .channel-face svg:last-child{width:16px;height:16px;opacity:.75}
 .channel-photo{display:grid;width:0;opacity:0;margin-right:calc(-1 * clamp(6px,2cqw,12px));transition:width var(--spring),opacity .25s,margin .35s}
 .channel-photo img{width:clamp(31px,9cqw,46px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid white;background:#132333}
