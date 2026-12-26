@@ -117,12 +117,11 @@ p{color:var(--muted)}
 :is(.social,.channels) a{--tint:var(--rim,var(--brand));--fill:linear-gradient(115deg,var(--brand),var(--edge))}
 .social a{
   width:56px;height:56px;position:relative;isolation:isolate;overflow:hidden;
-  background:var(--surface);color:var(--tint);border:1px solid var(--tint);border-radius:14px;
-  box-shadow:var(--halo,none)
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;
 }
 .social a::before{content:"";position:absolute;inset:0;background:var(--fill);z-index:-1;clip-path:circle(0 at 50% 110%);transition:clip-path .42s cubic-bezier(.2,.75,.3,1)}
 .social a:is(:hover,:focus-visible,:active)::before{clip-path:circle(125% at 50% 110%)}
-.social a:is(:hover,:focus-visible,:active){color:var(--label,white);transform:translateY(-4px);box-shadow:0 4px 22px color-mix(in srgb,var(--tint) 42%,transparent)}
+.social a:is(:hover,:focus-visible,:active){color:var(--label,white);border-color:var(--tint);transform:translateY(-4px);box-shadow:0 4px 22px color-mix(in srgb,var(--tint) 42%,transparent)}
 .social a:is(:hover,:focus-visible) svg{transform:rotate(-9deg) scale(1.1)}
 .social a svg{width:27px;height:27px}
 @media(max-width:1320px){.wrap{width:90%}.tools{gap:5px}nav{gap:15px}}
