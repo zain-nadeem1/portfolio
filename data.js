@@ -14,7 +14,7 @@ const profile = {
   phone: '+923054177315',
   github: 'https://github.com/zain-nadeem1',
   linkedin: 'https://www.linkedin.com/in/muhammad-zain-754a2b2aa/',
-  cv: '', // Optional path to a real PDF. Otherwise generate a text CV.
+  cv: 'cv/Zain_Nadeem.pdf', // Replace the PDF at this path to update all CV downloads.
   endpoint: 'https://formspree.io/f/xrpkrozz',
   projects: [
     {

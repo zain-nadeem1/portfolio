@@ -15,7 +15,7 @@ Edit `data.js`, save and refresh. Use public information only. All visitors can 
 - Education entries use dates, program, school, subjects and an optional course project highlight. Replace the sample entries in data.js to update the page, terminal and generated text CV together.
 - Certificate rows contain title, issuer, year, public credential URL, related skill and optional image path. For example, `['Web Design','Example Academy','2025','','CSS','certificates/design.webp']`. Place the image in the specified location. Missing images use labeled sample artwork. Set the fourth field to the public verification link when available. Match the skill to a button label. Skills are grouped by heading. Keep at least one skill.
 - Set timeZone to your local IANA time zone or leave it empty to hide the clock.
-- Download CV builds a plain-text résumé from these fields. To replace it, put a public PDF next to index.html and set `cv: 'resume.pdf'`.
+- To update the CV, replace `cv/Zain_Nadeem.pdf` with your new PDF using the same filename and capitalization. The Download CV button and terminal command both use this file. No code changes are needed. Commit and push the updated PDF. Changes to profile data do not edit the PDF.
 - Create a form at [Formspree](https://formspree.io), verify the notification inbox and paste the public URL from Integration into `endpoint` in `data.js`. Never put API keys in this file. The separate `email` value controls the public email link. Leaving the endpoint empty enables email drafts only.
 - Test over HTTP. Check the submission in Formspree and the notification inbox. The animated confirmation means the service accepted the submission. Inbox delivery may take longer.
 
