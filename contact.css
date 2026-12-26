@@ -8,9 +8,80 @@
 .shortcuts{padding:10px 18px 14px}
 .shortcuts:empty{display:none}
 .shortcuts button{min-height:38px}
-.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0;max-width:384px}
-.channels a{font-size:16px;font-weight:600;min-height:64px}
-@media(max-width:400px){.channels a{font-size:14px;gap:7px}}
+.channels{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;
+  margin:24px 0 8px;max-width:550px;container-type:inline-size;
+}
+/* The link stays still so tilting the surface never moves the hit area. */
+.channels a{
+  --accent:#64f0d2;--depth:#182533;
+  --tilt:rotate(-18deg) skewX(20deg) scale(.89,.83);
+  --spring:.52s cubic-bezier(.2,.85,.25,1.17);
+  position:relative;height:clamp(108px,29cqw,156px);border-radius:16px;
+  color:var(--ink);font-weight:650;font-size:clamp(16px,3.8cqw,21px);
+  letter-spacing:-.02em;
+}
+.light .channels a{--depth:#dce6ee}
+.channels a::before,.channel-face{
+  position:absolute;width:96%;height:55%;border-radius:14px;
+  pointer-events:none;transform:var(--tilt);transition:transform var(--spring),box-shadow .35s,opacity .35s;
+}
+.channels a::before{
+  content:"";background:var(--depth);transform:translateY(12px) var(--tilt);
+  border:1px solid var(--line);box-shadow:0 14px 24px #0002;
+}
+.channel-face{
+  display:flex;align-items:center;justify-content:center;gap:clamp(6px,2cqw,12px);
+  background:linear-gradient(110deg,var(--surface),color-mix(in srgb,var(--accent) 9%,var(--surface)));
+  border:1px solid color-mix(in srgb,var(--accent) 33%,var(--surface));
+  box-shadow:0 4px var(--depth),0 7px var(--depth);
+  isolation:isolate;overflow:clip;white-space:nowrap;
+}
+.channel-face::before,.channel-face::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .32s}
+.channel-face::before{
+  background:radial-gradient(#ffffff59 1px,transparent 1.5px) 0 0 / 13px 13px,
+    linear-gradient(115deg,color-mix(in srgb,var(--accent) 68%,white),var(--accent));
+}
+.channel-face::after{
+  background:linear-gradient(110deg,transparent 35%,#fff8 50%,transparent 65%);
+  transform:translateX(-100%);
+}
+.channel-face svg{flex:none;width:clamp(22px,6cqw,32px);height:clamp(22px,6cqw,32px);color:var(--accent)}
+.light .channel-face svg{color:color-mix(in srgb,var(--accent) 48%,#071327)}
+.channel-face svg:last-child{width:16px;height:16px;opacity:.75}
+.channel-photo{display:grid;width:0;opacity:0;margin-right:calc(-1 * clamp(6px,2cqw,12px));transition:width var(--spring),opacity .25s,margin .35s}
+.channel-photo img{width:clamp(31px,9cqw,46px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid white;background:#132333}
+.channels a:is(:hover,:focus-visible,:active)::before{transform:translateY(3px);opacity:0}
+.channels a:is(:hover,:focus-visible,:active) .channel-face{
+  transform:translateY(-3px);color:#081629;border-color:var(--accent);
+  box-shadow:0 10px 32px color-mix(in srgb,var(--accent) 22%,transparent);
+}
+.channels a:is(:hover,:focus-visible,:active) .channel-face::before{opacity:1}
+.channels a:is(:hover,:focus-visible,:active) .channel-face::after{opacity:1;transform:translateX(100%);transition:transform .75s .08s}
+.channels a:is(:hover,:focus-visible,:active) svg{color:inherit}
+.channels a:is(:hover,:focus-visible,:active) .channel-photo{width:clamp(31px,9cqw,46px);opacity:1;margin-right:0}
+@container (max-width:510px){
+  .channel-face svg:last-child{display:none}
+}
+@container (max-width:445px){
+  .channels a{font-size:14px;--tilt:rotate(-13deg) skewX(14deg) scale(.91,.88)}
+  .channel-face{gap:6px;width:100%;height:60%}
+  .channel-photo{margin-right:-6px}
+}
+@container (max-width:355px){
+  .channels a{font-size:13px}
+  .channel-face{gap:5px}
+  .channels a:is(:hover,:focus-visible,:active) svg{display:none}
+}
+@media(hover:none){
+  .channels a{--tilt:rotate(-9deg) skewX(10deg) scale(.94,.92)}
+  .channels a:active .channel-face{transition-duration:.1s}
+}
+@media(prefers-reduced-motion:reduce){
+  .channels a{--tilt:translateY(0)}
+  .channels a:is(:hover,:focus-visible,:active) .channel-face{transform:none}
+  .channel-face::after{display:none}
+}
 #message{display:grid;gap:18px}
 label{font-weight:500;font-size:15px}
 input,textarea{display:block;width:100%;margin-top:6px;padding:12px 16px;background:var(--surface);color:inherit;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:16px;line-height:1.5;resize:vertical}

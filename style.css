@@ -110,15 +110,15 @@ p{color:var(--muted)}
 .actions{gap:15px;margin-top:34px;flex-wrap:wrap}
 .social{margin-top:30px;gap:14px}
 .social a{width:56px;height:56px}
-:is(.social,.channels) a{--accent:#98edff;position:relative;isolation:isolate;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.social a{--accent:#98edff;position:relative;isolation:isolate;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:16px}
 :is(.social,.channels) a[aria-label=GitHub]{--accent:#c2acff}
 :is(.social,.channels) a[aria-label=LinkedIn]{--accent:#77baff}
 :is(.social,.channels) a[aria-label=WhatsApp]{--accent:#65f3ac}
-:is(.social,.channels) a::before{content:"";position:absolute;inset:0;background:var(--accent);z-index:-1;clip-path:circle(0 at 50% 110%);transition:clip-path .42s cubic-bezier(.2,.75,.3,1)}
-:is(.social,.channels) a:is(:hover,:focus-visible)::before{clip-path:circle(125% at 50% 110%)}
-:is(.social,.channels) a:is(:hover,:focus-visible){color:#091421;transform:translateY(-4px);box-shadow:0 9px 24px color-mix(in srgb,var(--accent) 20%,transparent)}
-:is(.social,.channels) a:is(:hover,:focus-visible) svg{transform:rotate(-9deg) scale(1.1)}
-:is(.social,.channels) a svg{width:27px;height:27px}
+.social a::before{content:"";position:absolute;inset:0;background:var(--accent);z-index:-1;clip-path:circle(0 at 50% 110%);transition:clip-path .42s cubic-bezier(.2,.75,.3,1)}
+.social a:is(:hover,:focus-visible)::before{clip-path:circle(125% at 50% 110%)}
+.social a:is(:hover,:focus-visible){color:#091421;transform:translateY(-4px);box-shadow:0 9px 24px color-mix(in srgb,var(--accent) 20%,transparent)}
+.social a:is(:hover,:focus-visible) svg{transform:rotate(-9deg) scale(1.1)}
+.social a svg{width:27px;height:27px}
 @media(max-width:1320px){.wrap{width:90%}.tools{gap:5px}nav{gap:15px}}
 @media(max-width:1150px){.brand span{display:none}}
 @media(max-width:960px){

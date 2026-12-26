@@ -1,14 +1,27 @@
+function contactCards(){
+  return ['Email','WhatsApp','LinkedIn','GitHub'].map(key=>`
+    <a href="${esc(links[key])}" aria-label="${key}">
+      <span class="channel-face">
+        <span class="channel-photo"><img src="${esc(p.photo||'zn.svg')}" alt=""></span>
+        ${icon(key.toLowerCase())}<span>${key}</span>${icon('up')}
+      </span>
+    </a>`).join('')
+}
 section(6,'Let’s talk',`<div class="contact">
 <div><h3>${esc(fullName)}</h3><p>${esc(p.location)} <time id="local"></time></p>
 <div class="email-line"><a href="mailto:${esc(p.email)}">${esc(p.email)}</a><button id="copy">Copy email</button></div>
 <a href="tel:${esc(p.phone.replace(/[^+\d]/g,''))}">${esc(p.phone)}</a>
-<div class="channels">${socials(true)}</div></div>
+<div class="channels">${contactCards()}</div></div>
 <form id="message">
 <label>Your name<input name="name" required maxlength="90" autocomplete="name"></label>
 <label>Email address<input type="email" name="email" required autocomplete="email"></label>
 <label>Message<textarea name="message" required rows="5" maxlength="1500"></textarea></label>
 <button class="primary">${p.endpoint?'Send message':'Create email draft'} ${icon('up')}</button>
 <p role="status">${p.endpoint?'':'Opens your email app. Review the draft and press Send there.'}</p></form></div>`)
+$$('.channel-photo img').forEach(img=>{
+  img.onerror=()=>{img.onerror=null;img.src='zn.svg'}
+  if(img.complete&&!img.naturalWidth)img.onerror()
+})
 if(p.timeZone){
   const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:p.timeZone})
   const tick=()=>{

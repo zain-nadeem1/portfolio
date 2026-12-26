@@ -20,9 +20,9 @@ const paths = {
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const links = { GitHub:p.github, LinkedIn:p.linkedin, Email:'mailto:'+p.email, WhatsApp:'https://wa.me/'+p.phone.replace(/\D/g,'') }
-function socials(full=false){
+function socials(){
   return Object.entries(links).map(([key,url])=>
-    `<a href="${esc(url)}" aria-label="${key}" title="${key}">${icon(key.toLowerCase())}${full?key:''}</a>`).join('')
+    `<a href="${esc(url)}" aria-label="${key}" title="${key}">${icon(key.toLowerCase())}</a>`).join('')
 }
 document.title = p.name+' — '+p.role
 $('.brand span').textContent = p.name
