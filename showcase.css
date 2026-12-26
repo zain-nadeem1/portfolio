@@ -17,24 +17,37 @@
 .preview img{width:100%;border-radius:10px}
 .preview-title{font:11px Consolas,monospace;text-transform:uppercase;letter-spacing:.09em;color:#bac9dc;display:flex;align-items:center;gap:9px;margin-bottom:5px}
 .preview-title:before{content:'';width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 10px #49ffdd}
-.preview label{cursor:pointer;display:flex;gap:11px;align-items:center;min-height:32px;font-weight:400;font-size:14px}
-.preview input{width:18px;height:18px;margin:0;cursor:pointer;accent-color:var(--mint);flex:none}
-.preview input:checked+span{color:#a1afc4;text-decoration:line-through}
-.preview strong{font-size:16px;text-align:center}
-@property --done{syntax:"<percentage>";inherits:true;initial-value:0%}
-.dial{display:grid;place-items:center;width:106px;aspect-ratio:1;background:conic-gradient(#5af2ce,#688cff var(--done),#253545 0);border-radius:50%;margin:4px auto;transition:--done .5s}
-.dial strong{width:85%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#0d1926;font-size:26px;letter-spacing:-1px}
-.preview svg.scene{stroke:none;fill:initial;width:100%;height:176px;transition:color .42s}
-.scene circle{transition:transform .5s}
-.swatches{display:flex;gap:4px;justify-content:center}
-.swatches button{width:44px;height:44px;border-radius:50%;border:2px solid transparent}
-.swatches button:after{content:'';background:var(--finish);width:30px;height:30px;border-radius:50%}
-.swatches button[aria-pressed=true]{border-color:white}
-.preview .step{border-radius:10px;min-height:42px;border:1px solid #ffffff40;color:var(--mint);margin-top:8px}
-.step[aria-pressed=true],.step:hover{background:#5af2ce1a}
-.timebar{font:14px Consolas,monospace;padding:10px 0}
-.timebar span{float:right}
-.timebar div{height:9px;margin-top:10px;background:linear-gradient(90deg,#68eace,#8d88ff);border-radius:4px;transition:width .48s}
+#feature h3{font-size:clamp(29px,3vw,46px);text-wrap:balance}
+#feature small{font-size:13px;letter-spacing:.035em}
+.detail:has(.preview){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.preview{--mint:hsl(var(--hue) 98% 76%);background:radial-gradient(ellipse at top right,hsl(var(--hue) 75% 30%/.48),transparent 80%),#0a1320;gap:13px;min-width:0;min-height:298px;border:1px solid #ffffff1c}
+.preview-title:before{box-shadow:0 0 10px var(--mint)}
+.preview strong{font-size:15px;text-align:center}
+.preview button{border-radius:10px;border:1px solid #ffffff36;min-height:40px;font-size:14px;gap:5px;padding:5px 9px}
+.preview button:hover{background:#ffffff10;transform:translateY(-2px)}
+.preview button:focus-visible{outline-offset:1px}
+.preview button[aria-pressed=true],.stages .current{background:var(--mint);color:#081523;border-color:transparent;font-weight:600}
+.choices,.stages{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.choices button{flex:auto}
+.phone{display:grid;gap:14px;border:1px solid #ffffff38;border-radius:23px;padding:12px;max-width:275px;width:100%;margin:auto;background:#09111ac9;box-shadow:0 12px 30px #0003}
+.phone:before{content:'';width:48px;height:5px;border-radius:4px;background:#fff3;margin:auto}
+.pantry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pantry-grid button[aria-pressed=true]:before{content:'✓'}
+.dish{display:grid;gap:4px;padding:10px;color:#a1f1c9;background:#53e59f11;border-radius:12px;text-align:center;font-size:13px}
+.dish meter{width:100%;height:12px}
+.scope{width:100%;height:auto;background:#091524;border-radius:10px;color:var(--mint)}
+.scope polyline{stroke-width:2.5;stroke-dasharray:1;filter:drop-shadow(0 0 4px currentColor)}
+.scope circle{fill:currentColor}
+.specimen{display:grid;place-items:center;border-radius:14px;background:repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 6px),#07101c88}
+.specimen svg{width:100%;height:118px}
+.preview code{text-align:center;padding:10px 2px;font:14px/1.6 Consolas,monospace;color:var(--mint);background:#03091580;border-radius:10px;white-space:pre-wrap}
+.stages span{flex:1;text-align:center;font:13px/42px Consolas,monospace;border-radius:7px;background:#fff1;transition:background .25s,color .25s}
+@media(max-width:420px){
+  .preview{padding:13px}
+  .picker button{font-size:13px}
+  .picker small{font-size:13px}
+  .pantry-grid button{font-size:13px;padding-inline:3px}
+}
 @media(min-width:901px) and (max-width:1120px){
   .projects{grid-template-columns:22% minmax(0,1fr);gap:3%}
   .picker button{font-size:14px}.picker svg{display:none}

@@ -18,36 +18,33 @@ const profile = {
   endpoint: 'https://formspree.io/f/xrpkrozz',
   projects: [
     {
-      category: 'Web app', name: 'Orbit', status: 'Live',
-      tools: ['React','Node.js','Express','AWS','Git','Docker','Figma'],
-      preview: 'sprint', tasks: ['Map sign-up flow','Build first-run tour','Test keyboard shortcuts','Invite pilot team'],
-      notes: ['Sprint reports went out of date as soon as the stand-up ended.', 'I used the same task records for the board and the progress chart. Checking off a task updates both views in one action.'],
-      description: 'A shared workspace for remote teams. Orbit brings sprint planning, progress reports and team check-ins into one keyboard-friendly dashboard.',
-      stack: ['Next.js', 'TypeScript', 'PostgreSQL'], demo: '', source: ''
+      category: 'Mobile App', name: 'CulinaX', status: 'AI-powered', hue: 30, preview: 'pantry',
+      description: 'What can you cook with what’s already in your kitchen? CulinaX ranks Pakistani recipes by pantry ingredients, suggests swaps and turns missing items into a shopping list.',
+      stack: ['Flutter','Dart','Firebase','Gemini'], tools: ['OpenAI','Groq','Git'],
+      notes: ['A creative recipe suggestion is frustrating if it assumes you have ingredients you’re missing.', 'The app checks pantry quantities and substitutions with rules. AI Chef explains recipe choices and guides cooks through each step.'],
+      source: 'https://github.com/zain-nadeem1/CulinaX'
     },
     {
-      category: 'E-commerce', name: 'Forma Supply', status: 'Live',
-      tools: ['JavaScript','TypeScript','HTML','CSS','Git','Figma'],
-      preview: 'studio', finishes: [['Clay','#f59269'],['Lagoon','#57bcb7'],['Iris','#b39af2']],
-      notes: ['Customers wanted to compare finishes without losing their place in the catalog.', 'I separated the furniture silhouette from the finish layer. A swatch updates the preview in place and keeps the chosen variant in the basket.'],
-      description: 'A furniture storefront with room-by-room collections, instant finish previews and a checkout that saves your basket across devices.',
-      stack: ['React', 'Shopify', 'GraphQL'], demo: '', source: ''
+      category: 'Space AI', name: 'IGNIS-G', status: 'NASA Space Apps 2026', hue: 195, preview: 'mission',
+      description: 'A research dashboard for exploring how fire behaves in microgravity. Ask questions about NASA experiments, inspect sensor data and explore a virtual combustion chamber.',
+      stack: ['React','TypeScript','FastAPI','LangChain','Gemini'], tools: ['Python','Supabase','PostgreSQL','Git'],
+      notes: ['Combustion measurements and the research that explains them are spread across different archives.', 'Our Astro_Sapien team combined structured queries for test measurements with retrieval from technical reports. The dashboard brings both sources into one conversation.'],
+      demo: 'https://youtu.be/ZJ2zW66XxaE', demoLabel: 'Watch demo',
+      source: 'https://github.com/Qudit-Labs/Astro_Sapien'
     },
     {
-      category: 'Mobile app', name: 'Trailnote', status: 'Beta',
-      tools: ['Git','Figma'],
-      preview: 'trail', stops: [['Pine trailhead','1,560 m'],['Glacier lake','1,920 m'],['North ridge','2,310 m']],
-      notes: ['A trail journal needs to work for hours without reception.', 'I stored pins locally with stable IDs, then queued uploads so a dropped connection could be retried without duplicating notes.'],
-      description: 'An offline field journal for hikers. Pin photos to a route, record trail conditions and sync your trip when you get back online.',
-      stack: ['Flutter', 'Dart', 'Firebase'], demo: '', source: ''
+      category: 'Computer Vision', name: 'AI Image Matching Engine', status: 'FlyRank capstone', hue: 272, preview: 'match',
+      description: 'An API that tags images and pairs them with articles. It checks the subject before accepting a match and explains why a similar image might still be wrong.',
+      stack: ['Python','FastAPI','Gemini','SQLAlchemy','SQLite'], tools: ['Pytest','Git'],
+      notes: ['A photo of a wolf can score highly against an article about foxes because the scenes look similar.', 'I combined embedding similarity with subject checks, added a review workflow for uncertain matches and tracked API costs during batch processing.'],
+      source: 'https://github.com/zain-nadeem1/flyrank-capstone-imagerelevance'
     },
     {
-      category: 'Developer tool', name: 'Tracekit', status: 'Open source',
-      tools: ['TypeScript','HTML','CSS','Git','Docker'],
-      preview: 'build', steps: [['Install',48,8],['Bundle',22,19],['Test',31,30]],
-      notes: ['Developers had to scroll through thousands of log lines to explain a slow build.', 'I paired start and end events by step, then aligned two runs so the team could see where caching made a difference.'],
-      description: 'A command-line tool that turns scattered build logs into a searchable timeline, helping developers find the step that slowed a release.',
-      stack: ['Go', 'SQLite', 'Svelte'], demo: '', source: ''
+      category: 'Systems', name: 'Enhanced MARS Studio', status: 'Team project', hue: 220, preview: 'pipeline',
+      description: 'A desktop IDE that connects C code to MIPS assembly. Students can step through instructions, see how a five-stage processor works and investigate pipeline stalls.',
+      stack: ['Java','Swing','MIPS','C','Gradle'], tools: ['Git'],
+      notes: ['A final register value tells students little about how the processor got there.', 'As an equal contributor, I helped modernize the original MARS simulator. Our team connected C-to-MIPS compilation, pipeline visualization and cycle-by-cycle hazard analysis.'],
+      source: 'https://github.com/zain-nadeem1/enhanced-mars'
     }
   ],
   experience: [
@@ -83,9 +80,11 @@ const profile = {
     ['Global AI Hackathon Finalist','USAII','2026','','','certificates/usaii-finalist.jpg']
   ],
   skills: {
-    Frontend: ['TypeScript','JavaScript','React','Next.js','HTML','CSS'],
-    Backend: ['Node.js','Go','Express','PostgreSQL','GraphQL'],
-    'Tools & platforms': ['Git','Docker','AWS','Figma','Firebase','Flutter']
+    Frontend: ['React','JavaScript','TypeScript','Next.js','HTML','CSS'],
+    Backend: ['Python','FastAPI','SQLite','SQLAlchemy','Node.js','Go','Express','PostgreSQL','GraphQL'],
+    'AI & mobile': ['Gemini','LangChain','Flutter','Dart'],
+    'Systems': ['Java','MIPS','C'],
+    'Tools & platforms': ['Git','Docker','AWS','Figma','Firebase','Supabase']
   }
 }
 

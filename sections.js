@@ -1,8 +1,7 @@
 const number = i=>String(i+1).padStart(2,'0')
 const tags=items=>items.map(x=>`<span>${esc(x)}</span>`).join('')
 const action=(url,label,symbol)=>url?
-  `<a class="outline" href="${esc(url)}">${icon(symbol)}${label}</a>`:
-  `<button class="outline" data-sample="${label}">${icon(symbol)}${label}</button>`
+  `<a class="outline" href="${esc(url)}">${icon(symbol)}${esc(label)}</a>`:''
 function section(i,title,body){
   const id=sections[i].toLowerCase()
   $('main').insertAdjacentHTML('beforeend',`<section id="${id}" class="block" tabindex="-1"><div class="wrap">
@@ -15,15 +14,15 @@ const card=$('#feature')
 function selectProject(i){
   const project=p.projects[i]
   $$('.picker button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
-  card.style.setProperty('--hue',[165,245,195,290][i%4])
+  card.style.setProperty('--hue',project.hue??165)
   card.innerHTML=`<div class="detail"><div>
   <small>${esc(project.category)} <b>·</b> ${esc(project.status)}</small>
   <h3>${esc(project.name)}</h3><p>${esc(project.description)}</p>
   <div class="tags">${tags(project.stack)}</div>
   </div><div class="preview"></div></div>
   ${project.notes?`<details><summary>Behind the build</summary>
-    <div><h4>Challenge</h4><p>${esc(project.notes[0])}</p><h4>My approach</h4><p>${esc(project.notes[1])}</p></div></details>`:''}
-  <div class="actions">${action(project.demo,'Live demo','up')}${action(project.source,'Source code','github')}</div>`
+    <div><h4>Challenge</h4><p>${esc(project.notes[0])}</p><h4>Approach</h4><p>${esc(project.notes[1])}</p></div></details>`:''}
+  <div class="actions">${action(project.demo,project.demoLabel||'Live demo','up')}${action(project.source,'Source code','github')}</div>`
   mountPreview(project,card.querySelector('.preview'))
 }
 $$('.picker button').forEach((b,i)=>{
@@ -123,10 +122,6 @@ function toast(message){
   clearTimeout(toastTimer)
   toastTimer=setTimeout(()=>el.classList.remove('show'),4200)
 }
-document.addEventListener('click',e=>{
-  const button=e.target.closest('[data-sample]')
-  if(button)toast(button.dataset.sample+' link unavailable for this sample. Add a URL in data.js.')
-})
 // Re-arm only above a section, so scrolling back up keeps the text still.
 const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
   const element=entry.target

@@ -148,7 +148,7 @@ document.addEventListener('keydown',e=>{
 const shapes=['ZN','Knot','Infinity','Ripple']
 const commands={
   help:()=>`about · projects · project <number>
-open <number> — try a project sample
+open <number> — explore an interactive project preview
 trace <skill> — find related projects
 art <shape> — ${shapes.join(' · ')}
 experience · education · certificates · skills · contact
@@ -188,7 +188,7 @@ clear · exit`,
   project:n=>{
     const item=p.projects[Number(n)-1]
     if(!item)return 'Type project followed by a number from 1 to '+p.projects.length
-    return [item.name,item.description,item.stack.join(', '),item.demo,item.source].filter(Boolean).join('\n')
+    return [item.name,item.status,item.description,item.stack.join(', '),...(item.notes||[]),item.demo,item.source].filter(Boolean).join('\n')
   },
   experience:()=>p.experience.map(row=>row.join(' · ')).join('\n\n'),
   education:()=>educationText.join('\n\n'),
