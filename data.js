@@ -5,10 +5,10 @@ const profile = {
   brand: 'Zain',
   photo: 'zain-nadeem.jpg', // Leave blank for the ZN badge.
   siteUrl: '', // Full HTTPS home URL once you have a public domain.
-  role: 'Full-Stack Developer',
-  available: 'Available for work',
-  intro: 'I build fast, accessible web apps and turn complex problems into simple, thoughtful experiences.',
-  location: 'Karachi, Pakistan',
+  role: 'Mobile & Web Developer | AI Engineer',
+  available: 'Open to internships',
+  intro: 'I build mobile and web apps, from the screens people tap to the APIs and AI models behind them. I’m studying computer science at COMSATS University Islamabad.',
+  location: 'Islamabad, Pakistan',
   timeZone: 'Asia/Karachi',
   email: 'hello@zain.example',
   phone: '+1 202 555 0148',
@@ -57,16 +57,15 @@ const profile = {
   ],
   education: [
     {
-      dates: '2023 — Present', program: 'BS Computer Science',
-      school: 'Harbor University, Karachi',
-      subjects: ['Algorithms', 'Databases', 'Machine learning'],
-      highlight: 'For a database systems course, I built a campus room scheduler that flags booking conflicts before a reservation is saved.'
+      dates: '2023 — 2027 (expected)', program: 'BS Computer Science',
+      school: 'COMSATS University Islamabad',
+      subjects: ['Mobile & web development', 'Backend systems', 'AI engineering']
     },
     {
-      dates: '2021 — 2023', program: 'Intermediate in Computer Science',
-      school: 'Crescent College, Karachi',
-      subjects: ['Mathematics', 'Computer science', 'Physics'],
-      highlight: 'I wrote my first C++ application to track book loans and overdue returns for a classroom library.'
+      dates: '2021 — 2023', program: 'FSc Pre-Engineering',
+      school: 'READ Foundation College, Bhimber',
+      subjects: ['Mathematics', 'Physics', 'Chemistry'],
+      award: 'Silver Medalist · Mirpur Board'
     }
   ],
   certificates: [

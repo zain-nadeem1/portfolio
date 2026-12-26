@@ -48,7 +48,14 @@ if(p.photo){
 }
 $('.availability span').textContent = p.available
 $('h1 em').textContent = fullName
-$('.intro h2').textContent = p.role
+const roleHeading=$('.intro h2')
+roleHeading.textContent=p.role
+const roles=p.role.split(' | ')
+if(roles.length===2){
+  const separator=document.createElement('span')
+  separator.textContent=' | '
+  roleHeading.replaceChildren(roles[0],separator,roles[1])
+}
 $('.intro p').textContent = p.intro
 $('.social').innerHTML = socials()
 const totals=[
@@ -128,7 +135,7 @@ document.addEventListener('focusin',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && $('nav').classList.contains('open')){menu(false);$('#menu').focus()}
 })
-const educationText=p.education.map(e=>[e.dates,e.program,e.school,e.subjects.join(', '),e.highlight].filter(Boolean).join(' | '))
+const educationText=p.education.map(e=>[e.dates,e.program,e.school,e.award,e.subjects.join(', '),e.highlight].filter(Boolean).join(' | '))
 const cvText=[fullName,p.role,p.location,p.email,p.phone,p.github,p.linkedin,p.intro,'EXPERIENCE',
   ...p.experience.map(row=>row.join(' | ')),'EDUCATION',...educationText,'PROJECTS',
   ...p.projects.map(x=>x.name+' — '+x.description+' '+x.stack.join(', ')),

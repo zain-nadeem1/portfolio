@@ -55,6 +55,7 @@ section(3,'Education',`<div class="studies">${p.education.map(e=>`
   <article>
     <small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 9 12 4 23 9 12 14Z M5 11v6q7 5 14 0v-6 M23 9v7"/></svg>${esc(e.dates)}</small>
     <h3>${esc(e.program)}</h3><p>${esc(e.school)}</p>
+    ${e.award?`<strong class="academic-award"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10 4 2h5l3 5 3-5h5l-5 8"/><circle cx="12" cy="15.5" r="6.5"/><circle cx="12" cy="15.5" r="3"/></svg>${esc(e.award)}</strong>`:''}
     <div class="tags">${tags(e.subjects)}</div>
     ${e.highlight?`<details><summary>Course project</summary><p>${esc(e.highlight)}</p></details>`:''}
   </article>`).join('')}</div>`)
