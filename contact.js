@@ -1,9 +1,16 @@
+function channelIcon(key){
+  if(key!=='WhatsApp')return icon(key.toLowerCase())
+  return `<svg aria-hidden="true" viewBox="0 0 24 24" style="stroke-width:1.5">
+    <path d="M2 22l1.45-5.14A10 10 0 1 1 7 20.63Z
+      M8.1 6.5c-.5 0-1.7 1.2-1.7 2.8 0 2.5 4.1 8.1 9 8.1 1.7 0 2.8-1.4 2.8-2.7l-3.3-1.6-1.45 1.65a9.25 9.25 0 0 1-4.07-3.66l1.3-1.6-1.3-3Z"/>
+  </svg>`
+}
 function contactCards(){
   return ['Email','WhatsApp','LinkedIn','GitHub'].map(key=>`
     <a href="${esc(links[key])}" aria-label="${key}">
       <span class="channel-face">
         <span class="channel-photo"><img src="${esc(p.photo||'zn.svg')}" alt=""></span>
-        ${icon(key.toLowerCase())}<span>${key}</span>${icon('up')}
+        ${channelIcon(key)}<span>${key}</span>${icon('up')}
       </span>
     </a>`).join('')
 }
