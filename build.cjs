@@ -1,0 +1,25 @@
+// Only ship the site and the public documents referenced by its data.
+const fs = require('node:fs')
+const path = require('node:path')
+const profile = require('./data.js')
+require('./sync-profile.cjs')
+
+const output = path.join(__dirname, 'dist')
+const files = new Set([
+  'index.html', 'zn.svg', 'pointer.svg', 'pointer.js', 'app.js', 'data.js', 'art.js',
+  'sections.js', 'previews.js', 'certificates.js', 'contact.js', 'style.css',
+  'sections.css', 'showcase.css', 'certificates.css', 'contact.css',
+  profile.photo, profile.cv, ...profile.certificates.map(row => row[5]),
+  ...profile.projects.map(project => project.image)
+])
+for (const file of files) {
+  if (!file || /^https:\/\//.test(file)) continue
+  if (path.isAbsolute(file) || file.split(/[\\/]/).includes('..')) throw Error('Invalid asset path')
+  const dest = path.join(output, file)
+  fs.mkdirSync(path.dirname(dest), { recursive: true })
+  fs.copyFileSync(path.join(__dirname, file), dest)
+}
+const url = new URL(profile.siteUrl)
+fs.writeFileSync(path.join(output, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + new URL('sitemap.xml', url) + '\n')
+fs.writeFileSync(path.join(output, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url.href}</loc></url></urlset>\n`)

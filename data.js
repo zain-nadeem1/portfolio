@@ -1,10 +1,10 @@
-// Replace these sample details before sharing the site. Keep URLs public and safe for visitors.
+// Public portfolio data. Never put secrets here.
 const profile = {
   name: 'Zain Nadeem',
   fullName: 'Muhammad Zain Nadeem',
   brand: 'Zain',
   photo: 'zain-nadeem.jpg', // Leave blank for the ZN badge.
-  siteUrl: '', // Full HTTPS home URL once you have a public domain.
+  siteUrl: 'https://zainnadeem.vercel.app/',
   role: 'Mobile & Web Developer | AI Engineer',
   available: 'Open to work',
   intro: 'I build mobile and web apps, from the screens people tap to the APIs and AI models behind them. I’m studying computer science at COMSATS University Islamabad.',
