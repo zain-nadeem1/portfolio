@@ -16,7 +16,8 @@ Edit `data.js`, save and refresh. Use public information only. All visitors can 
 - Certificate rows contain title, issuer, year, public credential URL, related skill and optional image path. For example, `['Web Design','Example Academy','2025','','CSS','certificates/design.webp']`. Place the image in the specified location. Missing images use labeled sample artwork. Set the fourth field to the public verification link when available. Match the skill to a button label. Skills are grouped by heading. Keep at least one skill.
 - Set timeZone to your local IANA time zone or leave it empty to hide the clock.
 - Download CV builds a plain-text résumé from these fields. To replace it, put a public PDF next to index.html and set `cv: 'resume.pdf'`.
-- The default form opens the visitor’s email client. It never sends automatically. For delivery set endpoint to a public HTTPS URL that accepts a JSON POST with name, email and message. Serve the site over HTTP when testing. Allow the site origin and JSON preflight on the server if cross-origin. Validate input and limit spam on the server, use a fixed recipient, and return 2xx on success or an error status on failure. Keep mail credentials in server-side environment variables only.
+- Create a form at [Formspree](https://formspree.io), verify the notification inbox and paste the public URL from Integration into `endpoint` in `data.js`. Never put API keys in this file. The separate `email` value controls the public email link. Leaving the endpoint empty enables email drafts only.
+- Test over HTTP. Check the submission in Formspree and the notification inbox. The animated confirmation means the service accepted the submission. Inbox delivery may take longer.
 
 ## Controls
 

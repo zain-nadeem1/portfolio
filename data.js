@@ -15,7 +15,7 @@ const profile = {
   github: 'https://github.com/zain-nadeem1',
   linkedin: 'https://www.linkedin.com/in/your-handle/',
   cv: '', // Optional path to a real PDF. Otherwise generate a text CV.
-  endpoint: '', // Optional public POST endpoint accepting JSON
+  endpoint: '', // Paste the public Formspree URL here, e.g. https://formspree.io/f/YOUR_FORM_ID
   projects: [
     {
       category: 'Web app', name: 'Orbit', status: 'Live',

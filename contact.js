@@ -20,11 +20,23 @@ section(6,'Let’s talk',`<div class="contact">
 <a href="tel:${esc(p.phone.replace(/[^+\d]/g,''))}">${esc(p.phone)}</a>
 <div class="channels">${contactCards()}</div></div>
 <form id="message">
+<div class="message-fields">
 <label>Your name<input name="name" required maxlength="90" autocomplete="name"></label>
 <label>Email address<input type="email" name="email" required autocomplete="email"></label>
 <label>Message<textarea name="message" required rows="5" maxlength="1500"></textarea></label>
-<button class="primary">${p.endpoint?'Send message':'Create email draft'} ${icon('up')}</button>
-<p role="status">${p.endpoint?'':p.email.endsWith('.example')?'Demo only. This draft uses a sample address and won’t reach Zain.':'Press Send in your email app to finish.'}</p></form></div>`)
+<button class="primary" type="submit"><span>${p.endpoint?'Send message':'Create email draft'}</span> ${icon('up')}</button>
+<p role="status">${p.endpoint?'':p.email.endsWith('.example')?'Demo only. This draft uses a sample address and won’t reach Zain.':'Press Send in your email app to finish.'}</p>
+</div>
+<div class="message-sent" hidden>
+  <svg viewBox="0 0 112 112" aria-hidden="true">
+    <circle cx="56" cy="56" r="35" pathLength="1"/>
+    <path pathLength="1" d="M40 56l11 11 22-23"/>
+    <g><path d="M56 4v7m0 90v7M4 56h7m90 0h7M19 19l5 5m64 64 5 5M19 93l5-5m64-64 5-5"/></g>
+  </svg>
+  <h3 tabindex="-1">Message sent!</h3>
+  <p>Thanks for reaching out. I’ll reply by email.</p>
+  <button class="outline" type="button">Send another message</button>
+</div></form></div>`)
 $$('.channel-photo img').forEach(img=>{
   img.onerror=()=>{img.onerror=null;img.src='zn.svg'}
   if(img.complete&&!img.naturalWidth)img.onerror()
@@ -54,10 +66,18 @@ $('#copy').onclick=async()=>{
     toast('Email selected. Use Copy to save it.')
   }
 }
-$('#message').onsubmit=async e=>{
+const messageForm=$('#message')
+const messageFields=$('.message-fields'), receipt=$('.message-sent')
+$('.message-sent button').onclick=()=>{
+  receipt.hidden=true
+  messageFields.hidden=false
+  messageForm.elements.namedItem('name').focus()
+}
+messageForm.onsubmit=async e=>{
   e.preventDefault()
   const form=e.currentTarget, fields=Object.fromEntries(new FormData(form))
-  const status=form.querySelector('p'), submit=form.querySelector('button')
+  const status=form.querySelector('[role=status]'), submit=form.querySelector('[type=submit]')
+  if(submit.disabled||messageFields.hidden)return
   if(!fields.name.trim()||!fields.message.trim()){
     status.textContent='Please enter your name and a message.'
     return
@@ -68,15 +88,31 @@ $('#message').onsubmit=async e=>{
     return
   }
   submit.disabled=true
-  status.textContent='Sending…'
+  const controls=form.querySelectorAll('input,textarea')
+  controls.forEach(field=>field.readOnly=true)
+  submit.querySelector('span').textContent='Sending…'
+  status.textContent=''
   try{
-    const res=await fetch(p.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fields),signal:AbortSignal.timeout(15000)})
-    if(!res.ok)throw Error()
+    const res=await fetch(p.endpoint,{
+      method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},
+      body:JSON.stringify(fields),signal:AbortSignal.timeout(15000)
+    })
+    if(res.status===429){
+      status.textContent='Too many requests. Please wait a minute and try again.'
+      return
+    }
+    if(!res.ok||res.redirected)throw Error()
     form.reset()
-    status.textContent='Thanks! Your message was submitted.'
+    messageFields.hidden=true
+    receipt.hidden=false
+    receipt.querySelector('h3').focus()
   }catch{
-    status.textContent='Could not confirm delivery. Please try again or email '+p.email+'.'
-  }finally{submit.disabled=false}
+    status.textContent='Couldn’t confirm delivery. Your message is still here. Please try again.'
+  }finally{
+    controls.forEach(field=>field.readOnly=false)
+    submit.disabled=false
+    submit.querySelector('span').textContent='Send message'
+  }
 }
 document.body.insertAdjacentHTML('beforeend',`
 <footer class="wrap"><span>© ${new Date().getFullYear()} ${esc(fullName)}</span><a href="#home">Back to top ↑</a></footer>
