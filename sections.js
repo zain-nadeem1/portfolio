@@ -165,6 +165,14 @@ section(3,'Education',`<div class="studies">${p.education.map(e=>`
     <div class="tags">${tags(e.subjects)}</div>
     ${e.highlight?`<details><summary>Course project</summary><p>${esc(e.highlight)}</p></details>`:''}
   </article>`).join('')}</div>`)
+function certificateSeal(index){
+  const turns=5+index%5
+  const loops=Array.from({length:16},(_,j)=>
+    `<ellipse rx="${37+j*.8}" ry="${15+j*.52}" transform="rotate(${j*180/turns})"/>`).join('')
+  return `<svg class="cert-seal" aria-hidden="true" viewBox="-54 -54 108 108">
+    <g>${loops}</g><path fill="currentColor" stroke="none" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11"/>
+  </svg>`
+}
 section(4,'Certificates',`<div class="gallery" role="region" aria-roledescription="carousel" aria-label="Certificates">
 <div class="gallery-tools">
   <button data-move="-1" aria-label="Move certificates left">${icon('left')}</button>
@@ -173,7 +181,7 @@ section(4,'Certificates',`<div class="gallery" role="region" aria-roledescriptio
 </div>
 <div class="tiles">${p.certificates.map(([title,org,date,url,skill],i)=>`
 <article aria-label="${i+1} of ${p.certificates.length}">
-<h3>${esc(title)}</h3><p>${esc(org)} <span>·</span> ${esc(date)}</p>
+<h3>${esc(title)}${certificateSeal(i)}</h3><p>${esc(org)} <span>·</span> ${esc(date)}</p>
 <button class="document" aria-haspopup="dialog" aria-label="Enlarge ${esc(title)}"><img alt="" draggable="false"><span>${icon('up')}</span></button>
 <div class="cert-actions">
 ${skill?`<a href="#skills" data-skill="${esc(skill)}">Explore ${esc(skill)} ${icon('down')}</a>`:''}

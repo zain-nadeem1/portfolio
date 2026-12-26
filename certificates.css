@@ -5,7 +5,25 @@
   transition:transform .3s,border-color .3s;
 }
 .tiles:not(.dragging) article:is(:hover,:focus-within){transform:translateY(-4px);border-color:var(--mint)}
-.tiles h3{font-size:clamp(19px,1.55vw,24px);line-height:1.22;text-wrap:balance;min-height:2lh}
+.tiles h3{position:relative;font-size:clamp(19px,1.55vw,24px);line-height:1.22;text-wrap:balance;min-height:2lh;padding-right:calc(2lh + 8px)}
+.tiles .cert-seal{
+  position:absolute;top:0;right:0;width:2lh;height:2lh;pointer-events:none;
+  color:var(--seal,var(--mint));stroke-width:1.65;transition:transform .65s ease,filter .4s;
+}
+@media(max-width:360px){
+  .tiles h3{padding-right:46px;letter-spacing:-.04em}
+  .tiles .cert-seal{width:38px;height:38px}
+}
+.tiles article:nth-child(3n+2){--seal:#93aaff}
+.tiles article:nth-child(3n){--seal:#bc92ff}
+.light .tiles article:nth-child(3n+2){--seal:#465fc3}
+.light .tiles article:nth-child(3n){--seal:#8051bc}
+.tiles:not(.dragging) article:is(:hover,:focus-within) .cert-seal{
+  filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 45%,transparent))
+}
+@media(prefers-reduced-motion:no-preference){
+  .tiles:not(.dragging) article:is(:hover,:focus-within) .cert-seal{transform:rotate(60deg) scale(1.06)}
+}
 .tiles p{font-size:14px;margin:8px 0 19px}
 .tiles p span{color:var(--mint);margin-inline:4px}
 .tiles .document{
