@@ -1,6 +1,7 @@
 const $ = s => document.querySelector(s)
 const $$ = s => [...document.querySelectorAll(s)]
 const p = profile
+const fullName=p.fullName||p.name
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const paths = {
   pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
@@ -28,20 +29,25 @@ $('.brand span').textContent = p.name
 $('.location').textContent = p.location
 if(p.photo){
   const portrait=$('.portrait img')
-  portrait.onload=()=>{
-    portrait.classList.add('photo')
-    if(p.photo==='zain-nadeem.jpg')portrait.classList.add('cutout')
-  }
+  portrait.classList.toggle('cutout',p.photo==='zain-nadeem.jpg')
+  portrait.classList.add('photo')
   portrait.onerror=()=>{
-    portrait.onload=portrait.onerror=null
+    portrait.onerror=null
+    portrait.className=''
     portrait.alt=''
     portrait.src='zn.svg'
   }
-  portrait.alt=p.name
-  portrait.src=p.photo
+  portrait.alt=fullName
+  if(portrait.getAttribute('src')!==p.photo)portrait.src=p.photo
+  else if(portrait.complete&&!portrait.naturalWidth)portrait.onerror()
+}else{
+  const portrait=$('.portrait img')
+  portrait.className=''
+  portrait.alt=''
+  portrait.src='zn.svg'
 }
 $('.availability span').textContent = p.available
-$('h1 em').textContent = p.name
+$('h1 em').textContent = fullName
 $('.intro h2').textContent = p.role
 $('.intro p').textContent = p.intro
 $('.social').innerHTML = socials()
@@ -123,9 +129,9 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && $('nav').classList.contains('open')){menu(false);$('#menu').focus()}
 })
 const educationText=p.education.map(e=>[e.dates,e.program,e.school,e.subjects.join(', '),e.highlight].filter(Boolean).join(' | '))
-const cvText=[p.name,p.role,p.location,p.email,p.phone,p.github,p.linkedin,p.intro,'EXPERIENCE',
+const cvText=[fullName,p.role,p.location,p.email,p.phone,p.github,p.linkedin,p.intro,'EXPERIENCE',
   ...p.experience.map(row=>row.join(' | ')),'EDUCATION',...educationText,'PROJECTS',
   ...p.projects.map(x=>x.name+' — '+x.description+' '+x.stack.join(', ')),
   'SKILLS',...Object.values(p.skills).flat(),'CERTIFICATES',...p.certificates.map(row=>row.slice(0,3).join(' | '))].join('\r\n')
 $('.cv').href=p.cv||URL.createObjectURL(new Blob([cvText],{type:'text/plain;charset=utf-8'}))
-$('.cv').download=p.cv?'':p.name+' CV.txt'
+$('.cv').download=p.cv?'':fullName+' CV.txt'

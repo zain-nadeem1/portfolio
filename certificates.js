@@ -177,7 +177,7 @@ function sampleCertificate([title,org,year],index){
       <text x="340" y="180" font-family="Georgia,serif" font-size="65">Certificate</text>
       <text x="340" y="221" font-size="19" letter-spacing="5">OF COMPLETION</text>
       <path d="M170 257H510M170 476H510" stroke="${accent}" stroke-width="3"/>
-      ${text(p.name,340,54,700)}
+      ${text(fullName,340,Math.min(54,900/fullName.length),700)}
       ${text(title,405,Math.min(32,1110/title.length),600)}
       ${text(org+'  ·  '+year,532,24)}
     </g>

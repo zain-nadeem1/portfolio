@@ -1,6 +1,7 @@
 // Replace these sample details before sharing the site. Keep URLs public and safe for visitors.
 const profile = {
   name: 'Zain Nadeem',
+  fullName: 'Muhammad Zain Nadeem',
   brand: 'Zain',
   photo: 'zain-nadeem.jpg', // Leave blank for the ZN badge.
   siteUrl: '', // Full HTTPS home URL once you have a public domain.

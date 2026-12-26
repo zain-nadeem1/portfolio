@@ -4,6 +4,7 @@ const path = require('node:path')
 const p = require('./data.js')
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const title = p.name+' — '+p.role
+const fullName = p.fullName || p.name
 const description = [p.name+', '+p.role+'.', p.intro].join(' ')
 const url = p.siteUrl ? new URL(p.siteUrl) : null
 if(url && (url.protocol!=='https:' || url.username || url.password || url.hash || url.search)){
@@ -18,7 +19,8 @@ const schema = {
   url:url?.href,
   mainEntity:{
     '@type':'Person',
-    name:p.name,
+    name:fullName,
+    alternateName:fullName===p.name ? undefined : p.name,
     jobTitle:p.role,
     description:p.intro,
     url:url?.href,
@@ -31,11 +33,14 @@ const meta = [
   '<meta name="description" content="'+escape(description)+'">',
   '<meta name="author" content="'+escape(p.name)+'">',
   '<meta property="og:type" content="profile">',
+  '<meta property="og:site_name" content="'+escape(p.name)+'">',
+  '<meta name="twitter:card" content="summary">',
   '<meta property="og:title" content="'+escape(title)+'">',
   '<meta property="og:description" content="'+escape(description)+'">'
 ]
 if(url)meta.push('<link rel="canonical" href="'+escape(url.href)+'">','<meta property="og:url" content="'+escape(url.href)+'">')
-if(image)meta.push('<meta property="og:image" content="'+escape(image)+'">')
+if(image)meta.push('<meta property="og:image" content="'+escape(image)+'">',
+  '<meta property="og:image:alt" content="'+escape(fullName)+'">')
 meta.push('<script type="application/ld+json">',JSON.stringify(schema,null,2).replaceAll('<','\\u003c'),'</script>')
 
 const filename=path.join(__dirname,'index.html')
@@ -47,7 +52,13 @@ function replaceBetween(start,end,value){
   html=html.slice(0,left+start.length)+value+html.slice(right)
 }
 replaceBetween('<!-- profile metadata -->','<!-- end profile metadata -->','\n'+meta.join('\n')+'\n')
-replaceBetween('<h1><em>','</em>',escape(p.name))
+replaceBetween('<h1><em>','</em>',escape(fullName))
+replaceBetween('alt="ZN"><span>','</span>',escape(p.name))
+replaceBetween('<span class="location">','</span>',escape(p.location))
+replaceBetween('<a class="availability" href="#contact"><b></b><span>','</span>',escape(p.available))
+const photoClass=p.photo==='zain-nadeem.jpg'?'photo cutout':p.photo?'photo':''
+replaceBetween('<div class="picture">','</div>',
+  '<img class="'+photoClass+'" src="'+escape(p.photo||'zn.svg')+'" fetchpriority="high" alt="'+escape(p.photo?fullName:'')+'" width="480" height="480">')
 replaceBetween('<h2>','</h2>',escape(p.role))
 replaceBetween('<p>','</p>',escape(p.intro))
 fs.writeFileSync(filename,html)

@@ -1,5 +1,5 @@
 section(6,'Let’s talk',`<div class="contact">
-<div><h3>${esc(p.name)}</h3><p>${esc(p.location)} <time id="local"></time></p>
+<div><h3>${esc(fullName)}</h3><p>${esc(p.location)} <time id="local"></time></p>
 <div class="email-line"><a href="mailto:${esc(p.email)}">${esc(p.email)}</a><button id="copy">Copy email</button></div>
 <a href="tel:${esc(p.phone.replace(/[^+\d]/g,''))}">${esc(p.phone)}</a>
 <div class="channels">${socials(true)}</div></div>
@@ -127,7 +127,7 @@ clear · exit`,
     }
     log.scrollTop=log.scrollHeight
   },
-  about:()=>[p.name,p.role,p.available,p.intro,p.location].join('\n'),
+  about:()=>[fullName,p.role,p.available,p.intro,p.location].join('\n'),
   projects:()=>p.projects.map((x,i)=>number(i)+' '+x.name+' / '+x.category+' / '+x.status).join('\n'),
   project:n=>{
     const item=p.projects[Number(n)-1]
