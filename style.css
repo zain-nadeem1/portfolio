@@ -50,7 +50,6 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 @keyframes unveil{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
 .intro h2{color:var(--mint)}
 .intro .primary:hover svg{transform:translate(3px,-3px)}
-.intro .social a{border-radius:14px;background:color-mix(in srgb,var(--surface) 56%,transparent)}
 .intro .availability{padding:7px 14px;border-radius:24px;background:var(--glow);border:1px solid color-mix(in srgb,var(--mint) 25%,transparent)}
 .availability:hover{transform:translateY(-2px);border-color:var(--mint)}
 .availability b{animation:signal 2s ease-in-out 2}
@@ -109,14 +108,21 @@ p{color:var(--muted)}
 .intro p{font-size:clamp(17px,1.32vw,20px);max-width:475px;line-height:1.7;text-wrap:pretty}
 .actions{gap:15px;margin-top:34px;flex-wrap:wrap}
 .social{margin-top:30px;gap:14px}
-.social a{width:56px;height:56px}
-.social a{--accent:#98edff;position:relative;isolation:isolate;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-.social a[aria-label=GitHub]{--accent:#c2acff}
-.social a[aria-label=LinkedIn]{--accent:#77baff}
-.social a[aria-label=WhatsApp]{--accent:#65f3ac}
-.social a::before{content:"";position:absolute;inset:0;background:var(--accent);z-index:-1;clip-path:circle(0 at 50% 110%);transition:clip-path .42s cubic-bezier(.2,.75,.3,1)}
-.social a:is(:hover,:focus-visible)::before{clip-path:circle(125% at 50% 110%)}
-.social a:is(:hover,:focus-visible){color:#091421;transform:translateY(-4px);box-shadow:0 9px 24px color-mix(in srgb,var(--accent) 20%,transparent)}
+:is(.social,.channels) a[aria-label=Email]{--brand:#d93025;--edge:#ad2119}
+:is(.social,.channels) a[aria-label=WhatsApp]{--brand:#25d366;--edge:#1ab858;--label:#042812}
+:is(.social,.channels) a[aria-label=LinkedIn]{--brand:#0a66c2;--edge:#00488f}
+:is(.social,.channels) a[aria-label=GitHub]{--brand:#48515c;--edge:#24292f;--rim:#d1dbe7;--halo:0 0 14px #c5dcff47}
+.light :is(.social,.channels) a[aria-label=GitHub]{--rim:#64748b;--halo:0 0 14px #657c9f55}
+.light :is(.social,.channels) a[aria-label=WhatsApp]{--rim:#08873b}
+:is(.social,.channels) a{--tint:var(--rim,var(--brand));--fill:linear-gradient(115deg,var(--brand),var(--edge))}
+.social a{
+  width:56px;height:56px;position:relative;isolation:isolate;overflow:hidden;
+  background:var(--surface);color:var(--tint);border:1px solid var(--tint);border-radius:14px;
+  box-shadow:var(--halo,none)
+}
+.social a::before{content:"";position:absolute;inset:0;background:var(--fill);z-index:-1;clip-path:circle(0 at 50% 110%);transition:clip-path .42s cubic-bezier(.2,.75,.3,1)}
+.social a:is(:hover,:focus-visible,:active)::before{clip-path:circle(125% at 50% 110%)}
+.social a:is(:hover,:focus-visible,:active){color:var(--label,white);transform:translateY(-4px);box-shadow:0 4px 22px color-mix(in srgb,var(--tint) 42%,transparent)}
 .social a:is(:hover,:focus-visible) svg{transform:rotate(-9deg) scale(1.1)}
 .social a svg{width:27px;height:27px}
 @media(max-width:1320px){.wrap{width:90%}.tools{gap:5px}nav{gap:15px}}
