@@ -10,10 +10,10 @@ const profile = {
   intro: 'I build mobile and web apps, from the screens people tap to the APIs and AI models behind them. I’m studying computer science at COMSATS University Islamabad.',
   location: 'Islamabad, Pakistan',
   timeZone: 'Asia/Karachi',
-  email: 'hello@zain.example',
-  phone: '+1 202 555 0148',
+  email: 'zain.nadeem.pk1@gmail.com',
+  phone: '+923054177315',
   github: 'https://github.com/zain-nadeem1',
-  linkedin: 'https://www.linkedin.com/in/your-handle/',
+  linkedin: 'https://www.linkedin.com/in/muhammad-zain-754a2b2aa/',
   cv: '', // Optional path to a real PDF. Otherwise generate a text CV.
   endpoint: 'https://formspree.io/f/xrpkrozz',
   projects: [
@@ -57,7 +57,7 @@ const profile = {
   ],
   education: [
     {
-      dates: '2023 — 2027 (expected)', program: 'BS Computer Science',
+      dates: '2023 — 2027', program: 'BS Computer Science',
       school: 'COMSATS University Islamabad',
       subjects: ['Mobile & web development', 'Backend systems', 'AI engineering']
     },
