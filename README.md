@@ -1,50 +1,96 @@
-# Personal portfolio
+<div align="center">
 
-Open `index.html` directly in a modern browser. No build, package installation, external fonts, or third-party scripts are required. For HTTP testing with Python installed, run `python -m http.server 8000 --bind 127.0.0.1` in this folder and open http://127.0.0.1:8000.
+<img src="zn.svg" width="82" alt="ZN">
 
-## Replace the samples
+# Muhammad Zain Nadeem
 
-Edit `data.js`, save and refresh. Use public information only. All visitors can read the JavaScript.
+**Mobile & Web Developer · AI Engineer · Islamabad, Pakistan**
 
-- Set name, short brand name, role, availability, introduction, location, email, international phone number, GitHub and LinkedIn links. WhatsApp uses the digits from phone. The header and favicon use zn.svg.
-- The hero clips the original zain-nadeem.jpg with a custom outline in index.html. For a replacement, use a different filename in data.js so the old outline is skipped. A square transparent WebP or PNG works best. The ZN badge remains if the picture is missing.
-- Projects appear in array order. Each entry contains a category, name, status, description, stack, source URL and optional demo URL and demoLabel. Missing links are hidden. Use trusted HTTPS links. Skills and terminal queries match stack and tools case-insensitively.
-- The two notes explain the challenge and approach. The hue sets the accent. Choose a preview from pantry, mission, match or pipeline in previews.js. These are local, illustrative examples. Set image to a screenshot path to override the interactive preview.
-- Experience rows contain period, role, organization, Work or Volunteer, description, and optional work arrangement and location, in that order.
-- Education entries use dates, program, school, subjects and an optional course project highlight. Replace the sample entries in data.js to update the page, terminal and generated text CV together.
-- Certificate rows contain title, issuer, year, public credential URL, related skill and optional image path. For example, `['Web Design','Example Academy','2025','','CSS','certificates/design.webp']`. Place the image in the specified location. Missing images use labeled sample artwork. Set the fourth field to the public verification link when available. Match the skill to a button label. Skills are grouped by heading. Keep at least one skill.
-- Set timeZone to your local IANA time zone or leave it empty to hide the clock.
-- To update the CV, replace `cv/Zain_Nadeem.pdf` with your new PDF using the same filename and capitalization. The Download CV button and terminal command both use this file. No code changes are needed. Commit and push the updated PDF. Changes to profile data do not edit the PDF.
-- Create a form at [Formspree](https://formspree.io), verify the notification inbox and paste the public URL from Integration into `endpoint` in `data.js`. Never put API keys in this file. The separate `email` value controls the public email link. Leaving the endpoint empty enables email drafts only.
-- Test over HTTP. Check the submission in Formspree and the notification inbox. The animated confirmation means the service accepted the submission. Inbox delivery may take longer.
+[Explore the portfolio](https://zainnadeem.vercel.app/) · [Selected projects](https://zainnadeem.vercel.app/#projects) · [LinkedIn](https://www.linkedin.com/in/muhammad-zain-754a2b2aa/) · [Get in touch](https://zainnadeem.vercel.app/#contact)
 
-## Controls
+[![Portfolio in dark mode with a cutout portrait, mint accents and navigation](docs/portfolio.png)](https://zainnadeem.vercel.app/)
 
-Select the availability badge to jump to Contact. The location beside it displays local time using timeZone. The three links below the introduction count projects, credentials and distinct technologies in data.js. The handwritten Zain mark is decorative inline SVG in index.html.
+</div>
 
-Select a project by number, arrow key, horizontal swipe on the card, or terminal command such as `open 2`. The selection stays put until you change it. Choose a technology badge to highlight related projects and follow its link to Skills. Expand a preview to interact with it at a larger size. Closing it with Escape or the close button preserves your progress.
+> [!IMPORTANT]
+> **This is my personal portfolio. I’m Muhammad Zain Nadeem, the owner and maintainer of this repository.** If you reuse my code, keep the [license](LICENSE) and give visible credit linking to [this repository](https://github.com/zain-nadeem1/portfolio). Replace all personal content and branding before publishing your version.
 
-Keep each project's `slug` unique and stable, using lowercase letters, digits and hyphens. For example, `#projects/ignis-g` opens IGNIS-G directly. Browser history preserves project navigation.
+## Take a closer look
 
-Certificates loop from left to right when the row is in view. Hover or focus a card to read it, or use the pause control. Drag, swipe, scroll horizontally, or use the arrow buttons and Left/Right keys. Reduced motion starts the carousel paused.
+I wanted visitors to try a small part of each project before opening its repository. Start with **CulinaX**, add peas to the pantry, and watch the recipe match change. Then select **Gemini** to see where else I used it.
 
-Open the terminal with the header button or Ctrl/Cmd + K. Try `trace TypeScript`, `open 2`, `art Knot`, `go skills` or `help`. Tap suggestions to run commands. Tab completes a partial command. Arrow keys recall history and Escape closes the panel. Only built-in portfolio commands run.
+| Project | Try it in the portfolio | Source |
+| --- | --- | --- |
+| [CulinaX](https://zainnadeem.vercel.app/#projects/culinax) | Choose ingredients and see which Pakistani dish comes closest to your pantry. | [Flutter app](https://github.com/zain-nadeem1/CulinaX) |
+| [IGNIS-G](https://zainnadeem.vercel.app/#projects/ignis-g) | Switch between ignition, burning and cooling to compare simulated heat curves. | [Team Astro_Sapien](https://github.com/Qudit-Labs/Astro_Sapien) |
+| [AI Image Matching Engine](https://zainnadeem.vercel.app/#projects/ai-image-matching) | Compare a fox, wolf and dog to see why subject checks matter even at high similarity scores. | [FlyRank capstone](https://github.com/zain-nadeem1/flyrank-capstone-imagerelevance) |
+| [Enhanced MARS Studio](https://zainnadeem.vercel.app/#projects/enhanced-mars) | Step through a MIPS addition and watch the destination register update at write-back. | [Simulator](https://github.com/zain-nadeem1/enhanced-mars) |
 
-## Files
+The previews use local examples and illustrative data. They require no AI keys or external compute. Expand a preview, interact with it, and close it to continue in the same state.
 
-- index.html, app.js and style.css provide the shell, navigation, themes and introduction.
-- art.js loads on demand to draw still particle illustrations inside the terminal.
-- sections.js and sections.css implement the work, credentials and skills.
-- previews.js and showcase.css render the interactive samples and project viewer.
-- certificates.js and certificates.css handle the carousel, sample artwork and zoomable viewer. Click an image to open it, use Left/Right to browse and Escape to return.
-- contact.js and contact.css handle contact, footer and terminal.
+## Design and interaction
 
-## Search and sharing
+- **Personal identity.** A custom ZN monogram, a clipped portrait, an animated signature and an Islamabad clock introduce the site. The theme switch remembers your preference.
+- **Project navigation.** Numbered controls, arrow keys, swipe gestures and stable URL fragments select projects. The glass card changes its lighting and transition direction with the selection. Projects stay put while you read.
+- **Connected skills.** Technology badges highlight related work. SVG lines connect a selected skill to its projects on desktop, while smaller screens show a filtered list.
+- **Experience and education.** Filter the timeline by work or volunteering. Education cards pair qualifications with areas of study and distinctions.
+- **Certificate gallery.** Drag, swipe, pause or step through the carousel. Each card has a geometric SVG seal. Open any certificate to zoom or browse with the keyboard.
+- **Contact.** Floating contact cards reveal their brand colors on interaction. The Formspree form preserves text after an error and draws a confirmation checkmark after a successful response.
+- **Accessibility.** Visible focus states, keyboard controls, native dialogs and reduced-motion styles support different ways of navigating.
 
-Use `name` for the short public name in the navigation, search title, description and social cards. Use `fullName` for the main heading, portrait, contact section, footer, terminal biography, sample certificates and generated CV. ProfilePage structured data identifies one person using both names. A custom PDF needs its own name update.
+## A second way to explore
 
-After editing your profile, run `node sync-profile.cjs` in this directory. This updates the static HTML title, hero text, description, social previews and ProfilePage JSON-LD from data.js. The page still opens directly without Node. Check the generated changes with `git diff index.html`.
+Press **Ctrl + K** or **⌘ + K** to open the side terminal. It runs a fixed set of portfolio commands in the browser. Use Tab for completion, ↑ and ↓ for history, and Escape to close.
 
-Keep the repository private. Before any future publication, replace all sample claims and links. Set siteUrl to the exact HTTPS homepage, including the trailing slash for a folder, then rerun the command to add the canonical URL and absolute photo link. The script does not publish anything.
+| Command | Result |
+| --- | --- |
+| `help` | List all available commands |
+| `about`, `experience`, `education`, `certificates` | Read the corresponding section |
+| `projects`, `project 3`, `open 3` | List projects, inspect one or open its preview |
+| `trace FastAPI` | Find related projects |
+| `art Knot` | Draw a particle illustration on demand |
+| `go skills`, `theme`, `cv` | Navigate, change the theme or download my CV |
 
-Once you approve a public site, link it from your real profiles, verify the domain in Google Search Console and use URL Inspection to request indexing.
+## How it works
+
+The page runs on HTML, CSS and vanilla JavaScript. It ships without a framework, package installation or client-side build step. CSS handles layout, themes and motion. JavaScript handles navigation, gesture input, dialog state and data-driven sections.
+
+| Files | Responsibility |
+| --- | --- |
+| [data.js](data.js) | Shared profile, project, education, experience, certificate and skill data |
+| [index.html](index.html) · [app.js](app.js) · [style.css](style.css) | Static introduction, navigation, themes, counters and CV |
+| [sections.js](sections.js) · [sections.css](sections.css) | Section rendering, project routing, filters and skill connections |
+| [previews.js](previews.js) · [showcase.css](showcase.css) | Interactive project previews and expanded view |
+| [certificates.js](certificates.js) · [certificates.css](certificates.css) | Carousel, touch controls, SVG artwork and certificate viewer |
+| [contact.js](contact.js) · [contact.css](contact.css) | Contact cards, form submission and terminal |
+| [pointer.js](pointer.js) · [art.js](art.js) | Pointer feedback and on-demand terminal drawings |
+| [sync-profile.cjs](sync-profile.cjs) | Generates the static introduction, canonical URL, social metadata and ProfilePage JSON-LD |
+
+## Run locally
+
+```sh
+git clone https://github.com/zain-nadeem1/portfolio.git
+cd portfolio
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [localhost:8000](http://localhost:8000). For a quick offline look, open `index.html` directly. The contact form points to my real inbox. **Use your own endpoint for testing.**
+
+## Maintaining the site
+
+1. Edit [data.js](data.js). Keep project slugs stable so shared links continue working. Array order determines the display order.
+2. Put certificate images in `certificates/`. Each entry uses title, issuer, year, verification URL, related skill and image path. Replace `cv/Zain_Nadeem.pdf` to update both download controls.
+3. Run `node sync-profile.cjs` after profile or domain changes. Review `git diff index.html` before committing.
+4. Check the phone layout, keyboard navigation, both themes, project deep links and image viewer. For deployment, run `node build.cjs` to prepare the static files in `dist/`.
+
+For an adaptation, use your own portrait, logo, signature, CV, certificates, links, form endpoint and site URL. Remove my portrait outline from the template when replacing the portrait. Browser-visible files must never include passwords or private API keys.
+
+## Attribution and reuse
+
+**Credit is required.** Include this line in your README and display it in the footer or credits of any public adaptation.
+
+> Original portfolio by [Muhammad Zain Nadeem](https://github.com/zain-nadeem1/portfolio)
+
+Keep the copyright notice, identify your changes and never present the original work as entirely your own. The [code license](LICENSE) excludes my identity, personal documents, images and branding. Linked projects have their own authors and terms.
+
+© 2026 Muhammad Zain Nadeem · [GitHub](https://github.com/zain-nadeem1) · [LinkedIn](https://www.linkedin.com/in/muhammad-zain-754a2b2aa/)
