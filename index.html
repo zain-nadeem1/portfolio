@@ -56,7 +56,10 @@
 <section id="home" tabindex="-1">
 <div class="wrap hero">
 <div class="intro">
-<a class="availability" href="#contact"><b></b><span></span></a>
+<div class="profile-meta">
+  <a class="availability" href="#contact"><b></b><span></span></a>
+  <div class="place"><i data-i="pin"></i><span class="location"></span><time id="here"></time></div>
+</div>
 <div class="greeting">Hello, I’m</div>
 <h1><em>Zain Nadeem</em><span>.</span></h1>
 <h2>Full-Stack Developer</h2>
@@ -66,8 +69,16 @@
 <div class="social"></div>
 </div>
 <div class="portrait">
+  <svg width="0" height="0" aria-hidden="true" class="mask-def">
+    <defs>
+      <!-- In the original 480px portrait's coordinate system. -->
+      <clipPath id="zain-outline" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.002083333333)" d="M29 480L30 443Q30 432 33 424L45 397 47 380 50 370Q53 342 58 334Q63 324 87 317L115 308 157 291 173 283 194 257 199 252Q199 229 192 210Q180 217 176 204L170 177Q168 153 178 162L178 155Q172 140 171 124L172 94Q171 81 183 71L196 57Q213 49 239 45L277 43Q298 47 296 75Q324 89 322 111L317 164Q327 152 326 175L322 201Q320 218 310 211Q309 221 299 244L297 269 309 282 328 290 352 299 381 308Q408 315 414 334L424 379 430 431 439 480Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+  <span class="watermark" aria-hidden="true">ZN</span>
   <div class="picture"><img src="zn.svg" fetchpriority="high" alt="" width="480" height="480"></div>
-  <div class="place"><i data-i="pin"></i><div><strong class="location"></strong><time id="here"></time></div></div>
   <svg class="flourish" viewBox="0 0 180 84" aria-hidden="true">
     <path pathLength="1" d="M14 29Q3 22 31 17L87 8Q61 27 16 64Q46 51 93 51M66 39Q60 33 50 47T68 39Q60 57 83 37Q73 57 99 35L92 48Q119 20 111 40Q106 54 157 25M84 29l3-4M35 76Q75 57 169 48"/>
   </svg>

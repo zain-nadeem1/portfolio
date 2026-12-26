@@ -14,7 +14,8 @@ if(p.timeZone){
   const tick=()=>{
     const time=clock.format(new Date())
     $('#local').textContent=' · '+time+' local'
-    $('#here').textContent=time+' local time'
+    $('#here').textContent=time
+    $('#here').setAttribute('aria-label',time+' local time')
     $('#here').dateTime=time
   }
   tick()

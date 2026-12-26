@@ -7,7 +7,7 @@ Open `index.html` directly in a modern browser. No build, package installation, 
 Edit `data.js`, save and refresh. Use public information only. All visitors can read the JavaScript.
 
 - Set name, short brand name, role, availability, introduction, location, email, international phone number, GitHub and LinkedIn links. WhatsApp uses the digits from phone. The header and favicon use zn.svg.
-- Place a square photo beside index.html and set `photo: 'portrait.webp'` in data.js using the actual filename. The ZN badge remains if the picture is missing.
+- The hero clips the original zain-nadeem.jpg with a custom outline in index.html. For a replacement, use a different filename in data.js so the old outline is skipped. A square transparent WebP or PNG works best. The ZN badge remains if the picture is missing.
 - Each project has a category, title (name), status, description, stack, demo URL and source URL. Keep at least one project. Blank links show a sample notice. Use trusted HTTPS links. The skills diagram and terminal match both stack and optional tools, ignoring capitalization.
 - For a real project, set `image: 'project.webp'` to replace the interactive sample with your screenshot. Remove preview and its sample data for a text-only card. The optional notes array holds a challenge and your solution. Replace these fictional examples with accurate details.
 - The four examples run locally. The sprint sample uses a tasks list. The studio uses pairs of finish names and colors. The trail uses three stops with names and elevations. The build uses rows with the step name, uncached seconds and cached seconds.
@@ -20,7 +20,7 @@ Edit `data.js`, save and refresh. Use public information only. All visitors can 
 
 ## Controls
 
-Select the availability badge to jump to Contact. The portrait displays local time using timeZone. The three links below the introduction count projects, credentials and distinct technologies in data.js. The handwritten Zain mark is decorative inline SVG in index.html.
+Select the availability badge to jump to Contact. The location beside it displays local time using timeZone. The three links below the introduction count projects, credentials and distinct technologies in data.js. The handwritten Zain mark is decorative inline SVG in index.html.
 
 Use the arrow keys on project selectors. Pick a skill to reveal matching projects, then select a project to open its card.
 

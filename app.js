@@ -28,7 +28,10 @@ $('.brand span').textContent = p.name
 $('.location').textContent = p.location
 if(p.photo){
   const portrait=$('.portrait img')
-  portrait.onload=()=>portrait.classList.add('photo')
+  portrait.onload=()=>{
+    portrait.classList.add('photo')
+    if(p.photo==='zain-nadeem.jpg')portrait.classList.add('cutout')
+  }
   portrait.onerror=()=>{
     portrait.onload=portrait.onerror=null
     portrait.alt=''
@@ -66,9 +69,13 @@ const portraitPanel=$('.portrait')
 portraitPanel.onpointermove=e=>{
   if(reduced.matches||e.pointerType!=='mouse')return
   const r=portraitPanel.getBoundingClientRect()
-  portraitPanel.style.setProperty('--tilt',((e.clientX-r.left)/r.width-.5)*10+'deg')
+  portraitPanel.style.setProperty('--glow-x',((e.clientX-r.left)/r.width-.5)*9+'%')
+  portraitPanel.style.setProperty('--glow-y',((e.clientY-r.top)/r.height-.5)*7+'%')
 }
-portraitPanel.onpointerleave=()=>portraitPanel.style.removeProperty('--tilt')
+portraitPanel.onpointerleave=()=>{
+  portraitPanel.style.removeProperty('--glow-x')
+  portraitPanel.style.removeProperty('--glow-y')
+}
 const sections = ['Home','Projects','Experience','Education','Certificates','Skills','Contact']
 $('nav').innerHTML = sections.map(s=>`<a href="#${s.toLowerCase()}">${s}</a>`).join('')
 $('nav a').setAttribute('aria-current','location')
