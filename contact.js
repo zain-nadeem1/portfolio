@@ -139,7 +139,7 @@ $('.title button').onclick=()=>terminal.close()
 terminal.onclick=e=>{if(e.clientX<terminal.getBoundingClientRect().left)terminal.close()}
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
-    if($('#certificate-viewer[open]'))return
+    if($('dialog[open]:not(#terminal)'))return
     e.preventDefault()
     if(terminal.open)terminal.close()
     else $('#shell').click()
@@ -163,8 +163,8 @@ clear · exit`,
   },
   open:n=>{
     if(!p.projects[Number(n)-1])return 'Choose a project from 1 to '+p.projects.length
-    selectProject(Number(n)-1)
-    commands.go('projects')
+    terminal.close()
+    navigateProject(Number(n)-1,true)
   },
   art:name=>{
     const index=shapes.findIndex(s=>s.toLowerCase()===name)
@@ -188,7 +188,7 @@ clear · exit`,
   project:n=>{
     const item=p.projects[Number(n)-1]
     if(!item)return 'Type project followed by a number from 1 to '+p.projects.length
-    return [item.name,item.status,item.description,item.stack.join(', '),...(item.notes||[]),item.demo,item.source].filter(Boolean).join('\n')
+    return [item.name,item.status,item.contribution,item.description,item.stack.join(', '),...(item.notes||[]),item.demo,item.source].filter(Boolean).join('\n')
   },
   experience:()=>p.experience.map(row=>row.join(' · ')).join('\n\n'),
   education:()=>educationText.join('\n\n'),

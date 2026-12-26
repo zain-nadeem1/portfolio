@@ -4,6 +4,8 @@ const p = profile
 const fullName=p.fullName||p.name
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const paths = {
+  expand:'M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6',
+  link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
   pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
   up:'M5 19 19 5M5 5h14v14', down:'M12 3v18m-7-7 7 7 7-7',
   download:'M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6',

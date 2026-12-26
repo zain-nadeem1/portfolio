@@ -1,7 +1,7 @@
 .block{padding:clamp(60px,7vw,110px) 0;border-top:1px solid var(--line)}
 .block{overflow-x:clip}
 header:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--mint),#6388ff);transform:scaleX(var(--progress,0));transform-origin:left}
-#projects.seen .wrap,#contact.seen .wrap,.detail{animation:enter .52s backwards}
+#projects.seen .wrap,#contact.seen .wrap{animation:enter .52s backwards}
 @keyframes swipeRight{from{opacity:0;transform:translateX(max(-112px,-13vw))}}
 :is(#experience,#certificates,#skills).seen h2,#experience.seen .filters,.job.seen,#certificates.seen .tiles{animation:swipeRight .62s cubic-bezier(.22,.8,.22,1) backwards}
 .job small{position:relative;padding-left:24px}

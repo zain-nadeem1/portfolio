@@ -19,6 +19,7 @@ const profile = {
   projects: [
     {
       category: 'Mobile App', name: 'CulinaX', status: 'AI-powered', hue: 30, preview: 'pantry',
+      slug: 'culinax', contribution: 'Project fork',
       description: 'What can you cook with what’s already in your kitchen? CulinaX ranks Pakistani recipes by pantry ingredients, suggests swaps and turns missing items into a shopping list.',
       stack: ['Flutter','Dart','Firebase','Gemini'], tools: ['OpenAI','Groq','Git'],
       notes: ['A creative recipe suggestion is frustrating if it assumes you have ingredients you’re missing.', 'The app checks pantry quantities and substitutions with rules. AI Chef explains recipe choices and guides cooks through each step.'],
@@ -26,6 +27,7 @@ const profile = {
     },
     {
       category: 'Space AI', name: 'IGNIS-G', status: 'NASA Space Apps 2026', hue: 195, preview: 'mission',
+      slug: 'ignis-g', contribution: 'Team project',
       description: 'A research dashboard for exploring how fire behaves in microgravity. Ask questions about NASA experiments, inspect sensor data and explore a virtual combustion chamber.',
       stack: ['React','TypeScript','FastAPI','LangChain','Gemini'], tools: ['Python','Supabase','PostgreSQL','Git'],
       notes: ['Combustion measurements and the research that explains them are spread across different archives.', 'Our Astro_Sapien team combined structured queries for test measurements with retrieval from technical reports. The dashboard brings both sources into one conversation.'],
@@ -34,13 +36,15 @@ const profile = {
     },
     {
       category: 'Computer Vision', name: 'AI Image Matching Engine', status: 'FlyRank capstone', hue: 272, preview: 'match',
+      slug: 'ai-image-matching', contribution: 'Individual project',
       description: 'An API that tags images and pairs them with articles. It checks the subject before accepting a match and explains why a similar image might still be wrong.',
       stack: ['Python','FastAPI','Gemini','SQLAlchemy','SQLite'], tools: ['Pytest','Git'],
       notes: ['A photo of a wolf can score highly against an article about foxes because the scenes look similar.', 'I combined embedding similarity with subject checks, added a review workflow for uncertain matches and tracked API costs during batch processing.'],
       source: 'https://github.com/zain-nadeem1/flyrank-capstone-imagerelevance'
     },
     {
-      category: 'Systems', name: 'Enhanced MARS Studio', status: 'Team project', hue: 220, preview: 'pipeline',
+      category: 'Systems', name: 'Enhanced MARS Studio', status: 'Desktop IDE', hue: 220, preview: 'pipeline',
+      slug: 'enhanced-mars', contribution: 'Equal co-developer',
       description: 'A desktop IDE that connects C code to MIPS assembly. Students can step through instructions, see how a five-stage processor works and investigate pipeline stalls.',
       stack: ['Java','Swing','MIPS','C','Gradle'], tools: ['Git'],
       notes: ['A final register value tells students little about how the processor got there.', 'As an equal contributor, I helped modernize the original MARS simulator. Our team connected C-to-MIPS compilation, pipeline visualization and cycle-by-cycle hazard analysis.'],
@@ -83,7 +87,7 @@ const profile = {
     Frontend: ['React','JavaScript','TypeScript','Next.js','HTML','CSS'],
     Backend: ['Python','FastAPI','SQLite','SQLAlchemy','Node.js','Go','Express','PostgreSQL','GraphQL'],
     'AI & mobile': ['Gemini','LangChain','Flutter','Dart'],
-    'Systems': ['Java','MIPS','C'],
+    'Systems': ['Java','Swing','MIPS','C','Gradle'],
     'Tools & platforms': ['Git','Docker','AWS','Figma','Firebase','Supabase']
   }
 }
