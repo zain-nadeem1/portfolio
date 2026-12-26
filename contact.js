@@ -159,7 +159,7 @@ clear · exit`,
   trace:skill=>{
     if(!skill)return 'Try trace '+Object.values(p.skills).flat()[0]
     const matches=p.projects.map((item,i)=>usesSkill(item,skill)?number(i)+' '+item.name:'').filter(Boolean)
-    return matches.length?matches.join('\n')+'\nType open and a project number to explore.':'No matching projects. Type skills to see the list.'
+    return matches.length?matches.join('\n')+'\nType open and a project number to explore.':skillContext(skill)||'No matching projects. Type skills to see the list.'
   },
   open:n=>{
     if(!p.projects[Number(n)-1])return 'Choose a project from 1 to '+p.projects.length
@@ -188,7 +188,7 @@ clear · exit`,
   project:n=>{
     const item=p.projects[Number(n)-1]
     if(!item)return 'Type project followed by a number from 1 to '+p.projects.length
-    return [item.name,item.status,item.contribution,item.description,item.stack.join(', '),...(item.notes||[]),item.demo,item.source].filter(Boolean).join('\n')
+    return [item.name,item.status,item.description,item.stack.join(', '),...(item.notes||[]),item.demo,item.source].filter(Boolean).join('\n')
   },
   experience:()=>p.experience.map(row=>row.join(' · ')).join('\n\n'),
   education:()=>educationText.join('\n\n'),

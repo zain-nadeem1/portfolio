@@ -24,7 +24,7 @@ Select the availability badge to jump to Contact. The location beside it display
 
 Select a project by number, arrow key, horizontal swipe on the card, or terminal command such as `open 2`. The selection stays put until you change it. Choose a technology badge to highlight related projects and follow its link to Skills. Expand a preview to interact with it at a larger size. Closing it with Escape or the close button preserves your progress.
 
-Keep each project's `slug` unique and stable, using lowercase letters, digits and hyphens. For example, `#projects/ignis-g` opens IGNIS-G directly. Copy link uses the configured site URL or current page URL. When opening a local file without a site URL, it copies just the fragment to avoid exposing your filesystem path. Set `contribution` to the role you want displayed on the card.
+Keep each project's `slug` unique and stable, using lowercase letters, digits and hyphens. For example, `#projects/ignis-g` opens IGNIS-G directly. Browser history preserves project navigation.
 
 Certificates loop from left to right when the row is in view. Hover or focus a card to read it, or use the pause control. Drag, swipe, scroll horizontally, or use the arrow buttons and Left/Right keys. Reduced motion starts the carousel paused.
 

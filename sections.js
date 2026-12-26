@@ -60,10 +60,6 @@ function selectProject(i,direction=Math.sign(i-currentProject)){
   card.style.setProperty('--entry',direction*36+'px')
   card.style.transform=''
   card.innerHTML=`<div class="project-content">
-  <div class="project-bar">
-    ${project.contribution?`<span>${esc(project.contribution)}</span>`:''}
-    <a href="${projectHashes[i]}" class="copy-project" title="Copy project link">${icon('link')} Copy link</a>
-  </div>
   <div class="detail"><div>
   <small>${esc(project.category)} <b>·</b> ${esc(project.status)}</small>
   <h3 id="project-title" aria-live="polite">${esc(project.name)}</h3><p>${esc(project.description)}</p>
@@ -82,16 +78,6 @@ function selectProject(i,direction=Math.sign(i-currentProject)){
     expand.onclick=expandPreview
     card.querySelector('.actions').prepend(expand)
   }else card.querySelector('.preview-slot').remove()
-  card.querySelector('.copy-project').onclick=async e=>{
-    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
-    e.preventDefault()
-    const url=new URL(projectHashes[i],p.siteUrl||location.href)
-    const text=url.protocol==='file:'?url.hash:url.href
-    try{
-      await navigator.clipboard.writeText(text)
-      toast(url.protocol==='file:'?'Local project path copied: '+text:'Project link copied')
-    }catch{window.prompt('Copy this project link',text)}
-  }
   card.querySelectorAll('.tags button').forEach(button=>button.onclick=()=>{
     selectedTech=selectedTech===button.textContent?'':button.textContent
     highlight(selectedTech||$('.groups button').dataset.skill)
@@ -218,13 +204,17 @@ function connect(){
     return `<path pathLength="1" d="M${left} ${top} q0 8 8 8 H${x} C${x+(u-x)*.52} ${y} ${u-(u-x)*.52} ${v} ${u} ${v}"/><circle cx="${u}" cy="${v}" r="3"/>`
   }).join('')
 }
+function skillContext(skill){
+  return Object.entries(p.skillContext||{}).find(([key])=>key.toLowerCase()===skill.toLowerCase())?.[1]
+}
 function highlight(skill){
+  const fallback=skillContext(skill)||'No featured projects'
   $$('.groups button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skill===skill))
   const results=$$('.examples a')
   results.forEach((a,i)=>a.classList.toggle('match',usesSkill(p.projects[i],skill)))
   const names=p.projects.filter(item=>usesSkill(item,skill)).map(item=>item.name)
-  $('.examples small').textContent=skill+' · '+(names.length?names.length+' project'+(names.length===1?'':'s'):'No featured projects')
-  $('.examples small').setAttribute('aria-label',skill+' · '+(names.join(', ')||'No featured projects'))
+  $('.examples small').textContent=skill+' · '+(names.length?names.length+' project'+(names.length===1?'':'s'):fallback)
+  $('.examples small').setAttribute('aria-label',skill+' · '+(names.join(', ')||fallback))
   connect()
 }
 $$('[data-skill]').forEach(b=>b.onclick=()=>{

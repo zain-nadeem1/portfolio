@@ -1,13 +1,13 @@
 .projects{grid-template-columns:23% minmax(0,1fr);gap:4%;overflow-anchor:none}
 #feature{overflow:clip}
 .picker button{gap:6%;font-size:16px}
-#feature{padding:clamp(24px,3vw,46px);transform:perspective(1400px) rotateY(-3deg) rotateX(2deg) rotateZ(-.6deg)}
+#feature{padding:clamp(22px,2.4vw,36px) clamp(24px,3vw,46px);transform:perspective(1400px) rotateY(-3deg) rotateX(2deg) rotateZ(-.6deg)}
 .detail:has(.preview-slot){display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:center}
-#feature .actions{margin-top:20px}
+#feature .actions{margin-top:16px}
 #feature .actions .outline{padding-inline:16px}
 #feature .tags{gap:7px}
 
-#feature details{margin-top:20px;border-block:1px solid var(--line)}
+#feature details{margin-top:16px;border-block:1px solid var(--line)}
 #feature summary{cursor:pointer;padding:13px 0;font-weight:600}
 #feature summary::marker{color:var(--mint)}
 #feature details div{animation:enter .35s backwards;padding:0 0 19px}
@@ -83,12 +83,7 @@
 }
 .picker .related small:after{content:'';display:block;height:2px;border-radius:3px;background:var(--accent)}
 #projects .picker .related:not([aria-pressed=true]){box-shadow:inset 3px 0 var(--accent);background:var(--wash)}
-.project-bar,.preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.project-bar{margin-bottom:20px;flex-wrap:wrap}
-.project-bar span{border-radius:20px;padding:5px 11px;color:var(--accent);background:var(--wash);font-weight:600;font-size:13px}
-.copy-project{margin-left:auto;color:var(--ink);gap:6px;font-size:14px;min-height:36px}
-.copy-project svg{width:16px;height:16px}
-.copy-project:hover svg{transform:rotate(-12deg)}
+.preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #feature .tags button{border:1px solid var(--line);font-size:13px;padding:5px 11px;min-height:35px;border-radius:18px;background:var(--surface)}
 #feature .tags button:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
 .skill-jump[hidden]{display:none}
@@ -121,5 +116,5 @@
 }
 @media(max-width:460px){
   #feature .actions .outline{flex:1 0 100%}
-  .project-bar span,.copy-project{font-size:12px}
+
 }
