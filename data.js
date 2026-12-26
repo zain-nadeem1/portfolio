@@ -6,7 +6,7 @@ const profile = {
   photo: 'zain-nadeem.jpg', // Leave blank for the ZN badge.
   siteUrl: '', // Full HTTPS home URL once you have a public domain.
   role: 'Mobile & Web Developer | AI Engineer',
-  available: 'Open to internships',
+  available: 'Open to work',
   intro: 'I build mobile and web apps, from the screens people tap to the APIs and AI models behind them. I’m studying computer science at COMSATS University Islamabad.',
   location: 'Islamabad, Pakistan',
   timeZone: 'Asia/Karachi',
