@@ -72,7 +72,7 @@ $('#message').onsubmit=async e=>{
   }finally{submit.disabled=false}
 }
 document.body.insertAdjacentHTML('beforeend',`
-<footer class="wrap"><span>© ${new Date().getFullYear()} ${esc(p.name)}</span><a href="#home">Back to top ↑</a></footer>
+<footer class="wrap"><span>© ${new Date().getFullYear()} ${esc(fullName)}</span><a href="#home">Back to top ↑</a></footer>
 <dialog id="terminal" aria-label="Portfolio terminal">
 <div class="title">${icon('terminal')} Portfolio terminal<button aria-label="Close terminal">${icon('close')}</button></div>
 <div id="log" role="log"></div>

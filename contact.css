@@ -88,6 +88,7 @@ input,textarea{display:block;width:100%;margin-top:6px;padding:12px 16px;backgro
 #message button{justify-self:start}
 #message p{font-size:14px;margin:0}
 footer{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:380px){footer{flex-direction:column;gap:10px}}
 body:has(dialog[open]){overflow:hidden}
 dialog{width:min(460px,92vw);height:100dvh;max-height:none;max-width:none;margin:0 0 0 auto;background:var(--bg);color:var(--ink);border:none;border-left:1px solid var(--line);padding:0;font:15px/1.65 Consolas,monospace}
 dialog[open]{display:flex;flex-direction:column;animation:slide .32s ease-out}

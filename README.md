@@ -39,7 +39,7 @@ Open the terminal with the header button or Ctrl/Cmd + K. Try `trace TypeScript`
 
 ## Search and sharing
 
-Use `name` for the short public name in the navigation, search title, description, social cards and footer. Use `fullName` for the main heading, portrait, contact section, terminal biography, sample certificates and generated CV. ProfilePage structured data identifies one person using both names. A custom PDF needs its own name update.
+Use `name` for the short public name in the navigation, search title, description and social cards. Use `fullName` for the main heading, portrait, contact section, footer, terminal biography, sample certificates and generated CV. ProfilePage structured data identifies one person using both names. A custom PDF needs its own name update.
 
 After editing your profile, run `node sync-profile.cjs` in this directory. This updates the static HTML title, hero text, description, social previews and ProfilePage JSON-LD from data.js. The page still opens directly without Node. Check the generated changes with `git diff index.html`.
 
