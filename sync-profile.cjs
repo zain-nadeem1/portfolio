@@ -5,13 +5,13 @@ const p = require('./data.js')
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const title = p.name+' — '+p.role
 const fullName = p.fullName || p.name
-const description = [p.name+', '+p.role+'.', p.intro].join(' ')
+const description = p.searchDescription || [p.name+', '+p.role+'.', p.intro].join(' ')
 const url = p.siteUrl ? new URL(p.siteUrl) : null
 if(url && (url.protocol!=='https:' || url.username || url.password || url.hash || url.search)){
   throw Error('Use a clean HTTPS homepage URL in siteUrl.')
 }
 const image = url && p.photo ? new URL(p.photo,url).href : undefined
-const accounts = [p.github,p.linkedin].filter(link=>link?.startsWith('https://')&&!/your-handle|your-username/.test(link))
+const accounts = [p.github,p.linkedin,p.aboutMe].filter(link=>link?.startsWith('https://')&&!/your-handle|your-username/.test(link))
 const schema = {
   '@context':'https://schema.org',
   '@type':'ProfilePage',
@@ -22,6 +22,8 @@ const schema = {
     name:fullName,
     alternateName:fullName===p.name ? undefined : p.name,
     jobTitle:p.role,
+    homeLocation:{'@type':'Place',name:p.location},
+    affiliation:p.education[0] ? {'@type':'EducationalOrganization',name:p.education[0].school} : undefined,
     description:p.intro,
     url:url?.href,
     image,

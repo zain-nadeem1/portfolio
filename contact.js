@@ -115,7 +115,8 @@ messageForm.onsubmit=async e=>{
   }
 }
 document.body.insertAdjacentHTML('beforeend',`
-<footer class="wrap"><span>© ${new Date().getFullYear()} ${esc(fullName)}</span><a href="#home">Back to top ↑</a></footer>
+<footer class="wrap"><span>© ${new Date().getFullYear()} ${esc(fullName)}</span>
+${p.aboutMe?`<a href="${esc(p.aboutMe)}" rel="me">About.me ↗</a>`:''}<a href="#home">Back to top ↑</a></footer>
 <dialog id="terminal" aria-label="Portfolio terminal">
 <div class="title">${icon('terminal')} Portfolio terminal<button aria-label="Close terminal">${icon('close')}</button></div>
 <div id="log" role="log"></div>
@@ -194,7 +195,7 @@ clear · exit`,
   education:()=>educationText.join('\n\n'),
   certificates:()=>p.certificates.map(row=>row.slice(0,5).filter(Boolean).join(' · ')).join('\n'),
   skills:()=>Object.entries(p.skills).map(([key,list])=>key+' — '+list.join(', ')).join('\n'),
-  contact:()=>[p.email,p.phone,p.github,p.linkedin,links.WhatsApp].join('\n'),
+  contact:()=>[p.email,p.phone,p.github,p.linkedin,p.aboutMe,links.WhatsApp].filter(Boolean).join('\n'),
   theme:()=>$('#theme').click(),
   cv:()=>$('.cv').click(),
   clear:()=>log.replaceChildren(),

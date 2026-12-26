@@ -14,6 +14,8 @@ const profile = {
   phone: '+923054177315',
   github: 'https://github.com/zain-nadeem1',
   linkedin: 'https://www.linkedin.com/in/muhammad-zain-754a2b2aa/',
+  aboutMe: 'https://about.me/mzainnadeem',
+  searchDescription: 'Zain Nadeem is a mobile and web developer and AI engineer in Islamabad, Pakistan. Explore his projects and experience as a computer science student at COMSATS University Islamabad.',
   cv: 'cv/Zain_Nadeem.pdf', // Replace the PDF at this path to update all CV downloads.
   endpoint: 'https://formspree.io/f/xrpkrozz',
   projects: [

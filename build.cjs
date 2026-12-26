@@ -6,6 +6,7 @@ require('./sync-profile.cjs')
 
 const output = path.join(__dirname, 'dist')
 const files = new Set([
+  'googleb8fced26bf4bb56c.html',
   'index.html', 'zn.svg', 'pointer.svg', 'pointer.js', 'app.js', 'data.js', 'art.js',
   'sections.js', 'previews.js', 'certificates.js', 'contact.js', 'style.css',
   'sections.css', 'showcase.css', 'certificates.css', 'contact.css',
