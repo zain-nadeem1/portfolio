@@ -1,7 +1,9 @@
 const $ = s => document.querySelector(s)
 const $$ = s => [...document.querySelectorAll(s)]
 const p = profile
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const paths = {
+  pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
   up:'M5 19 19 5M5 5h14v14', down:'M12 3v18m-7-7 7 7 7-7',
   download:'M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6',
   left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',menu:'M3 6h18M3 12h18M3 18h18',
@@ -40,6 +42,33 @@ $('h1 em').textContent = p.name
 $('.intro h2').textContent = p.role
 $('.intro p').textContent = p.intro
 $('.social').innerHTML = socials()
+const totals=[
+  ['projects','Projects',p.projects.length],
+  ['certificates','Certificates',p.certificates.length],
+  ['skills','Technologies',new Set(Object.values(p.skills).flat()).size]
+]
+$('.stats').innerHTML=totals.map(([id,label,count])=>
+  `<a href="#${id}" aria-label="${count} ${label}"><strong>${String(count).padStart(2,'0')}</strong><span>${label}</span>${icon('up')}</a>`
+).join('')
+const statsObserver=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting)return
+  statsObserver.disconnect()
+  const start=performance.now(),nodes=$$('.stats strong')
+  function countUp(now){
+    const t=reduced.matches?1:Math.min(1,Math.max(0,(now-start)/850))
+    nodes.forEach((el,i)=>el.textContent=String(Math.round(totals[i][2]*(1-(1-t)**3))).padStart(2,'0'))
+    if(t<1)requestAnimationFrame(countUp)
+  }
+  countUp(start)
+})
+statsObserver.observe($('.stats'))
+const portraitPanel=$('.portrait')
+portraitPanel.onpointermove=e=>{
+  if(reduced.matches||e.pointerType!=='mouse')return
+  const r=portraitPanel.getBoundingClientRect()
+  portraitPanel.style.setProperty('--tilt',((e.clientX-r.left)/r.width-.5)*10+'deg')
+}
+portraitPanel.onpointerleave=()=>portraitPanel.style.removeProperty('--tilt')
 const sections = ['Home','Projects','Experience','Education','Certificates','Skills','Contact']
 $('nav').innerHTML = sections.map(s=>`<a href="#${s.toLowerCase()}">${s}</a>`).join('')
 $('nav a').setAttribute('aria-current','location')

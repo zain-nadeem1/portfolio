@@ -11,7 +11,12 @@ section(6,'Let’s talk',`<div class="contact">
 <p role="status">${p.endpoint?'':'Opens your email app. Review the draft and press Send there.'}</p></form></div>`)
 if(p.timeZone){
   const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:p.timeZone})
-  const tick=()=>$('#local').textContent=' · '+clock.format(new Date())+' local'
+  const tick=()=>{
+    const time=clock.format(new Date())
+    $('#local').textContent=' · '+time+' local'
+    $('#here').textContent=time+' local time'
+    $('#here').dateTime=time
+  }
   tick()
   setInterval(tick,15000)
 }
@@ -82,6 +87,7 @@ document.addEventListener('keydown',e=>{
     else $('#shell').click()
   }
 })
+const shapes=['ZN','Knot','Infinity','Ripple']
 const commands={
   help:()=>`about · projects · project <number>
 open <number> — try a project sample
@@ -105,8 +111,19 @@ clear · exit`,
   art:name=>{
     const index=shapes.findIndex(s=>s.toLowerCase()===name)
     if(index<0)return 'Choose '+shapes.join(', ')
-    commands.go('home')
-    change(index-shape)
+    const drawing=document.createElement('canvas')
+    drawing.width=drawing.height=900
+    drawing.setAttribute('aria-label',shapes[index]+' particle drawing')
+    log.append(drawing)
+    if(window.drawShape)window.drawShape(drawing,index)
+    else{
+      const script=document.createElement('script')
+      script.src='art.js'
+      script.onload=()=>window.drawShape(drawing,index)
+      script.onerror=()=>drawing.replaceWith('Artwork unavailable.')
+      document.head.append(script)
+    }
+    log.scrollTop=log.scrollHeight
   },
   about:()=>[p.name,p.role,p.available,p.intro,p.location].join('\n'),
   projects:()=>p.projects.map((x,i)=>number(i)+' '+x.name+' / '+x.category+' / '+x.status).join('\n'),

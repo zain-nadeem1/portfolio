@@ -26,6 +26,7 @@ dialog::backdrop{background:#0007;backdrop-filter:blur(3px)}
 .title button{margin-left:auto;width:36px;height:36px}
 #log{padding:20px;overflow:auto;flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
 #log div{margin-bottom:16px}
+#log canvas{display:block;width:100%;background:#070b12;border-radius:12px}
 .accent,#prompt label,.title{color:var(--mint)}
 #cmd{flex:1;min-width:0;padding:5px;margin:0;border:none;font:inherit;font-size:16px}
 @media(max-width:760px){.contact{grid-template-columns:1fr;gap:22px}}

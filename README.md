@@ -20,7 +20,7 @@ Edit `data.js`, save and refresh. Use public information only. All visitors can 
 
 ## Controls
 
-Select the portrait to toggle the ZN signature. Click the sculpture or its arrows to change shape. The pause button stops drift and shape transitions. The site starts with movement paused when reduced motion is requested.
+Select the availability badge to jump to Contact. The portrait displays local time using timeZone. The three links below the introduction count projects, credentials and distinct technologies in data.js. The handwritten Zain mark is decorative inline SVG in index.html.
 
 Use the arrow keys on project selectors. Pick a skill to reveal matching projects, then select a project to open its card.
 
@@ -31,7 +31,7 @@ Open the terminal with the header button or Ctrl/Cmd + K. Try `trace TypeScript`
 ## Files
 
 - index.html, app.js and style.css provide the shell, navigation, themes and introduction.
-- art.js draws procedural particles on a canvas.
+- art.js loads on demand to draw still particle illustrations inside the terminal.
 - sections.js and sections.css implement the work, credentials and skills.
 - previews.js and showcase.css render the interactive samples and project viewer.
 - contact.js and contact.css handle contact, footer and terminal.

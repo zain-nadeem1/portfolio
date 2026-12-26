@@ -34,7 +34,6 @@
 <link rel="stylesheet" href="showcase.css">
 <script defer src="data.js"></script>
 <script defer src="app.js"></script>
-<script defer src="art.js"></script>
 <script defer src="previews.js"></script>
 <script defer src="sections.js"></script>
 <script defer src="certificates.js"></script>
@@ -57,22 +56,23 @@
 <section id="home" tabindex="-1">
 <div class="wrap hero">
 <div class="intro">
-<div class="identity">
-<button class="portrait" aria-label="Toggle ZN particle signature" title="Trace my initials" aria-pressed="false"><img src="zn.svg" alt="" width="96" height="96"></button>
-<div><div class="availability"><b></b><span></span></div><span class="location"></span></div>
-</div>
+<a class="availability" href="#contact"><b></b><span></span></a>
+<div class="greeting">Hello, I’m</div>
 <h1><em>Zain Nadeem</em><span>.</span></h1>
 <h2>Full-Stack Developer</h2>
 <p>I build fast, accessible web apps and turn complex problems into simple, thoughtful experiences.</p>
-<div class="actions"><a class="primary" href="#projects">View projects <i data-i="down"></i></a>
+<div class="actions"><a class="primary" href="#projects">Explore projects <i data-i="up"></i></a>
 <a class="outline cv">Download CV <i data-i="download"></i></a></div>
 <div class="social"></div>
 </div>
-<div class="art"><canvas width="900" height="900" aria-hidden="true"></canvas>
-<button class="sculpt" aria-label="Change particle sculpture" title="Click to reshape"></button>
-<div class="controls"><button id="prev" aria-label="Previous shape"><i data-i="left"></i></button><output></output><button id="next" aria-label="Next shape"><i data-i="right"></i></button><button id="pause" aria-label="Pause animation"></button></div>
+<div class="portrait">
+  <div class="picture"><img src="zn.svg" fetchpriority="high" alt="" width="480" height="480"></div>
+  <div class="place"><i data-i="pin"></i><div><strong class="location"></strong><time id="here"></time></div></div>
+  <svg class="flourish" viewBox="0 0 180 84" aria-hidden="true">
+    <path pathLength="1" d="M14 29Q3 22 31 17L87 8Q61 27 16 64Q46 51 93 51M66 39Q60 33 50 47T68 39Q60 57 83 37Q73 57 99 35L92 48Q119 20 111 40Q106 54 157 25M84 29l3-4M35 76Q75 57 169 48"/>
+  </svg>
 </div>
-<a class="scroll" href="#projects"><span></span> Scroll to explore</a>
+<div class="stats"></div>
 </div></section>
 </main>
 </body></html>
