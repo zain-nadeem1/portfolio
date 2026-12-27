@@ -116,7 +116,7 @@ messageForm.onsubmit=async e=>{
 }
 document.body.insertAdjacentHTML('beforeend',`
 <footer class="wrap"><span>© ${new Date().getFullYear()} ${esc(fullName)}</span>
-${p.aboutMe?`<a href="${esc(p.aboutMe)}" rel="me">About.me ↗</a>`:''}<a href="#home">Back to top ↑</a></footer>
+<a href="#home">Back to top ↑</a></footer>
 <dialog id="terminal" aria-label="Portfolio terminal">
 <div class="title">${icon('terminal')} Portfolio terminal<button aria-label="Close terminal">${icon('close')}</button></div>
 <div id="log" role="log"></div>
