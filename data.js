@@ -82,7 +82,7 @@ const profile = {
   certificates: [
     ['IBM RAG and Agentic AI','IBM','2026','https://coursera.org/verify/professional-cert/05K9DKUMLC2R','','certificates/ibm-rag.jpg'],
     ['Aspire Leaders Program','Aspire Institute','2026','','','certificates/aspire-leaders.jpg'],
-    ['Backend AI Engineering Internship','FlyRank Corp.','2026','https://internship.flyrank.ai/verify','','certificates/flyrank-internship.jpg'],
+    ['Backend AI Engineering Internship','FlyRank Corp.','2026','https://internship.flyrank.ai/verify/FR-D11-0CF63-2C839?first_name=Muhammad','','certificates/flyrank-internship.jpg'],
     ['AI For Everyone','DeepLearning.AI','2026','https://coursera.org/verify/SRGMXX85V0T3','','certificates/ai-for-everyone.jpg'],
     ['Global AI Hackathon Finalist','USAII','2026','','','certificates/usaii-finalist.jpg']
   ],
