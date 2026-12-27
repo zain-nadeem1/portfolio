@@ -15,7 +15,8 @@ const profile = {
   github: 'https://github.com/zain-nadeem1',
   linkedin: 'https://www.linkedin.com/in/zain-nadeem1',
   aboutMe: 'https://about.me/mzainnadeem',
-  searchDescription: 'Zain Nadeem is a mobile and web developer and AI engineer in Islamabad, Pakistan. Explore his projects and experience as a computer science student at COMSATS University Islamabad.',
+  searchDescription: 'Zain Nadeem is a mobile and web developer and AI engineer based in Islamabad, Pakistan, studying computer science at COMSATS University Islamabad.',
+  shareImage: 'zain-nadeem-portfolio.png',
   cv: 'cv/Zain_Nadeem.pdf', // Replace the PDF at this path to update all CV downloads.
   endpoint: 'https://formspree.io/f/xrpkrozz',
   projects: [
@@ -29,7 +30,7 @@ const profile = {
     },
     {
       category: 'Space AI', name: 'IGNIS-G', status: 'NASA Space Apps 2026', hue: 195, preview: 'mission',
-      slug: 'ignis-g',
+      slug: 'ignis-g', credit: 'contributor',
       description: 'A research dashboard for exploring how fire behaves in microgravity. Ask questions about NASA experiments, inspect sensor data and explore a virtual combustion chamber.',
       stack: ['React','TypeScript','FastAPI','LangChain','Gemini'], tools: ['Python','Supabase','PostgreSQL','Git'],
       notes: ['Combustion measurements and the research that explains them are spread across different archives.', 'Our Astro_Sapien team combined structured queries for test measurements with retrieval from technical reports. The dashboard brings both sources into one conversation.'],
@@ -38,7 +39,7 @@ const profile = {
     },
     {
       category: 'Computer Vision', name: 'AI Image Matching Engine', status: 'FlyRank capstone', hue: 272, preview: 'match',
-      slug: 'ai-image-matching',
+      slug: 'ai-image-matching', credit: 'author',
       description: 'An API that tags images and pairs them with articles. It checks the subject before accepting a match and explains why a similar image might still be wrong.',
       stack: ['Python','FastAPI','Gemini','SQLAlchemy','SQLite'], tools: ['Pytest','Git'],
       notes: ['A photo of a wolf can score highly against an article about foxes because the scenes look similar.', 'I combined embedding similarity with subject checks, added a review workflow for uncertain matches and tracked API costs during batch processing.'],
@@ -46,7 +47,7 @@ const profile = {
     },
     {
       category: 'Systems', name: 'Enhanced MARS Studio', status: 'Desktop IDE', hue: 220, preview: 'pipeline',
-      slug: 'enhanced-mars',
+      slug: 'enhanced-mars', credit: 'contributor',
       description: 'A desktop IDE that connects C code to MIPS assembly. Students can step through instructions, see how a five-stage processor works and investigate pipeline stalls.',
       stack: ['Java','Swing','MIPS','C','Gradle'], tools: ['Git'],
       notes: ['A final register value tells students little about how the processor got there.', 'As an equal contributor, I helped modernize the original MARS simulator. Our team connected C-to-MIPS compilation, pipeline visualization and cycle-by-cycle hazard analysis.'],

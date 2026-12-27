@@ -85,6 +85,14 @@ Open [localhost:8000](http://localhost:8000). For a quick offline look, open `in
 
 For an adaptation, use your own portrait, logo, signature, CV, certificates, links, form endpoint and site URL. Remove my portrait outline from the template when replacing the portrait. Browser-visible files must never include passwords or private API keys.
 
+## Search and link previews
+
+The build reads `searchDescription`, `siteUrl`, `shareImage` and the public profiles from `data.js`. It links the website, profile and person in JSON-LD. Only set a project's `credit` to `author` or `contributor` for a verified role. The person's image remains the portrait. Social cards use a separate 1200 × 630 PNG.
+
+To refresh the card after a branding change, run `node sync-profile.cjs` and `node docs/share.cjs` from the repository root. Capture `test-output/share.html` in Chrome at 1200 × 630, scale factor 1, and save the result at the configured image path. Check the crop before committing.
+
+Run `node build.cjs` and `node check-seo.cjs` before publishing. Keep both Google ownership proofs for this site. If adapting the project for another domain, replace the verification file, its build reference and the verification meta tag with your own.
+
 ## Attribution and reuse
 
 **Credit is required.** Include this line in your README and display it in the footer or credits of any public adaptation.

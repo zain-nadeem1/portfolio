@@ -10,7 +10,7 @@ const files = new Set([
   'index.html', 'zn.svg', 'pointer.svg', 'pointer.js', 'app.js', 'data.js', 'art.js',
   'sections.js', 'previews.js', 'certificates.js', 'contact.js', 'style.css',
   'sections.css', 'showcase.css', 'certificates.css', 'contact.css',
-  profile.photo, profile.cv, ...profile.certificates.map(row => row[5]),
+  profile.photo, profile.shareImage, profile.cv, ...profile.certificates.map(row => row[5]),
   ...profile.projects.map(project => project.image)
 ])
 for (const file of files) {
