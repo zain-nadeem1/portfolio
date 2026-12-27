@@ -7,7 +7,7 @@ require('./sync-profile.cjs')
 const output = path.join(__dirname, 'dist')
 const files = new Set([
   'googleb8fced26bf4bb56c.html',
-  'index.html', 'zn.svg', 'pointer.svg', 'pointer.js', 'app.js', 'data.js', 'art.js',
+  'markup.js', 'zn.svg', 'pointer.svg', 'pointer.js', 'app.js', 'data.js', 'art.js',
   'sections.js', 'previews.js', 'certificates.js', 'contact.js', 'style.css',
   'sections.css', 'showcase.css', 'certificates.css', 'contact.css',
   profile.photo, profile.shareImage, profile.cv, ...profile.certificates.map(row => row[5]),
@@ -20,6 +20,17 @@ for (const file of files) {
   fs.mkdirSync(path.dirname(dest), { recursive: true })
   fs.copyFileSync(path.join(__dirname, file), dest)
 }
+// Keep the editable source lightweight. Publish fully populated HTML.
+const {render,esc}=require('./markup.js')(profile)
+const {nav, social, stats, sections, footer}=render()
+let html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8')
+for(const [key,value] of Object.entries({navigation:nav,social,stats,sections,footer})){
+  const marker='<!-- '+key+' -->'
+  if(!html.includes(marker))throw Error('Missing HTML slot: '+key)
+  html=html.replace(marker,()=>value)
+}
+if(profile.cv)html=html.replace('class="outline cv" download',()=>`class="outline cv" download href="${esc(profile.cv)}"`)
+fs.writeFileSync(path.join(output,'index.html'),html)
 const url = new URL(profile.siteUrl)
 fs.writeFileSync(path.join(output, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + new URL('sitemap.xml', url) + '\n')
 fs.writeFileSync(path.join(output, 'sitemap.xml'),

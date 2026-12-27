@@ -6,6 +6,25 @@ const p = require('./data.js')
 const read = file => fs.readFileSync(path.join(__dirname,'dist',file))
 const html = read('index.html').toString()
 const head = html.split('</head>')[0]
+// Check the response body independently of JSON-LD and browser scripts.
+const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]
+const {esc} = require('./markup.js')(p)
+function checkContent(value) {
+  assert.ok(main.includes(esc(value)), 'Missing static content: '+value)
+}
+for (const project of p.projects) {
+  checkContent(project.name)
+  checkContent(project.description)
+  if (project.source) assert.ok(main.includes('href="'+esc(project.source)+'"'))
+}
+for (const item of p.education) checkContent(item.school)
+for (const [,role,organization] of p.experience) [role,organization].forEach(checkContent)
+for (const [title] of p.certificates) checkContent(title)
+Object.values(p.skills).flat().forEach(checkContent)
+checkContent(p.email)
+if (p.cv) assert.ok(main.includes('href="'+esc(p.cv)+'"'))
+const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), match=>match[1])
+assert.equal(new Set(ids).size,ids.length,'Duplicate HTML IDs')
 const url = new URL(p.siteUrl)
 const absolute = value => new URL(value,url).href
 assert.equal((head.match(/rel="canonical"/g)||[]).length,1)
@@ -33,4 +52,4 @@ const proof = fs.readdirSync(path.join(__dirname,'dist')).find(file=>/^google[a-
 assert.equal(read(proof).toString().trim(),'google-site-verification: '+proof)
 assert.ok(read('robots.txt').toString().includes(absolute('sitemap.xml')))
 assert.ok(read('sitemap.xml').toString().includes('<loc>'+url.href+'</loc>'))
-console.log('Passed metadata, identity, social card, Google verification and discovery checks.')
+console.log('Passed static content, metadata, identity, social card, Google verification and discovery checks.')

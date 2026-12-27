@@ -232,7 +232,8 @@ function certificateViewer(){
       thumb.src=item.src
       if(viewer.open&&current===i)show(i)
     }
-    thumb.src=item.src
+    if(thumb.getAttribute('src')!==item.src)thumb.src=item.src
+    else if(thumb.complete&&!thumb.naturalWidth)thumb.onerror()
     card.querySelector('.document').onclick=()=>show(i)
     const enlarge=card.querySelector('.enlarge')
     if(enlarge)enlarge.onclick=()=>show(i)

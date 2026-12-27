@@ -3,27 +3,16 @@ const $$ = s => [...document.querySelectorAll(s)]
 const p = profile
 const fullName=p.fullName||p.name
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const paths = {
-  expand:'M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6',
-  pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
-  up:'M5 19 19 5M5 5h14v14', down:'M12 3v18m-7-7 7 7 7-7',
-  download:'M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6',
-  left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',menu:'M3 6h18M3 12h18M3 18h18',
-  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
-  moon:'M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z',
-  terminal:'M4 5l7 7-7 7m9 0h8', close:'M5 5l14 14M19 5 5 19',
-  pause:'M8 5v14M16 5v14', play:'M6 4v16l13-8Z',
-  email:'M2 5h20v14H2zM2 6l10 7 10-7',
-  linkedin:'M3 9h4v12H3zM5 3a2 2 0 1 0 0 4 2 2 0 1 0 0-4M11 9h3.5v2c2-4 7-3 7 2.5V21H18v-6c0-3.5-3.5-3.5-3.5 0v6H11Z',
-  github:'M9 22v-4c-4 1-4-2-6-2m12 6v-4q0-1.5-1-2c5-.5 7-3 7-6q0-2-2-4 1-2 0-4-2 0-4 1.5a12 12 0 0 0-6 0Q7 2 5 2q-1 2 0 4-2 2-2 4c0 3 2 5.5 7 6q-1 .5-1 2',
-  whatsapp:'M3 21l1-5a9.5 9.5 0 1 1 4 4ZM9 7q-3 1-1 5 2 4 7 5l2-2-3-2-1 1-3-3 1-1Z'
-}
-const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`
-const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const links = { GitHub:p.github, LinkedIn:p.linkedin, Email:'mailto:'+p.email, WhatsApp:'https://wa.me/'+p.phone.replace(/\D/g,'') }
-function socials(){
-  return Object.entries(links).map(([key,url])=>
-    `<a href="${esc(url)}" aria-label="${key}" title="${key}">${icon(key.toLowerCase())}</a>`).join('')
+const {icon,esc,links,totals,sections,projectHashes,number,render}=portfolioMarkup(p)
+// The production page already has this markup. Opening the source directly
+// still reflects edits to data.js without requiring Node or a server.
+if(!$('#projects')){
+  const content=render()
+  $('nav').innerHTML=content.nav
+  $('.social').innerHTML=content.social
+  $('.stats').innerHTML=content.stats
+  $('main').insertAdjacentHTML('beforeend',content.sections)
+  $('main').insertAdjacentHTML('afterend',content.footer)
 }
 document.title = p.name+' — '+p.role
 $('.brand span').textContent = p.name
@@ -58,15 +47,6 @@ if(roles.length===2){
   roleHeading.replaceChildren(roles[0],separator,roles[1])
 }
 $('.intro p').textContent = p.intro
-$('.social').innerHTML = socials()
-const totals=[
-  ['projects','Projects',p.projects.length],
-  ['certificates','Certificates',p.certificates.length],
-  ['skills','Technologies',new Set(Object.values(p.skills).flat()).size]
-]
-$('.stats').innerHTML=totals.map(([id,label,count])=>
-  `<a href="#${id}" aria-label="${count} ${label}"><strong>${String(count).padStart(2,'0')}</strong><span>${label}</span>${icon('up')}</a>`
-).join('')
 const statsObserver=new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting)return
   statsObserver.disconnect()
@@ -90,8 +70,6 @@ portraitPanel.onpointerleave=()=>{
   portraitPanel.style.removeProperty('--glow-x')
   portraitPanel.style.removeProperty('--glow-y')
 }
-const sections = ['Home','Projects','Experience','Education','Certificates','Skills','Contact']
-$('nav').innerHTML = sections.map(s=>`<a href="#${s.toLowerCase()}">${s}</a>`).join('')
 $('nav a').setAttribute('aria-current','location')
 $$('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))
 $('#shell').innerHTML=icon('terminal')

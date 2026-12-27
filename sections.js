@@ -1,21 +1,6 @@
-const number = i=>String(i+1).padStart(2,'0')
-const tags=items=>items.map(x=>`<span>${esc(x)}</span>`).join('')
-const action=(url,label,symbol)=>url?
-  `<a class="outline" href="${esc(url)}">${icon(symbol)}${esc(label)}</a>`:''
-function section(i,title,body){
-  const id=sections[i].toLowerCase()
-  $('main').insertAdjacentHTML('beforeend',`<section id="${id}" class="block" tabindex="-1"><div class="wrap">
-    <h2><small>${number(i-1)} /</small> ${title}</h2>${body}</div></section>`)
-}
-const projectHashes=p.projects.map(item=>'#projects/'+(item.slug||item.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')))
 const usesSkill=(project,skill)=>[...project.stack,...(project.tools||[])].some(tool=>tool.toLowerCase()===skill.toLowerCase())
-section(1,'Selected projects',`<div class="projects">
-  <div class="picker">${p.projects.map((x,i)=>`<button aria-controls="feature" aria-label="${esc(x.category)} — ${esc(x.name)}"><small>${number(i)}</small>${esc(x.category)}${icon('right')}</button>`).join('')}</div>
-  <article id="feature" aria-labelledby="project-title"></article></div>
-  <dialog id="project-viewer" aria-labelledby="preview-heading">
-    <div class="preview-bar"><h3 id="preview-heading"></h3><button autofocus aria-label="Close preview">${icon('close')}</button></div>
-  </dialog>`)
 const card=$('#feature'), picker=$$('.picker button'), viewer=$('#project-viewer')
+const panels=$$('#feature .project-content')
 let currentProject=-1,selectedTech=''
 viewer.querySelector('button').onclick=()=>viewer.close()
 viewer.onclick=e=>{
@@ -26,13 +11,13 @@ viewer.onclick=e=>{
 function restorePreview(){
   const preview=viewer.querySelector('.preview')
   if(!preview)return
-  const slot=card.querySelector('.preview-slot')
+  const slot=panels[currentProject].querySelector('.preview-slot')
   slot.replaceChildren(preview)
   slot.style.height=''
 }
 viewer.onclose=()=>{if(!viewer.open)restorePreview()}
 function expandPreview(){
-  const slot=card.querySelector('.preview-slot')
+  const slot=panels[currentProject].querySelector('.preview-slot')
   slot.style.height=slot.offsetHeight+'px'
   $('#preview-heading').textContent=p.projects[currentProject].name
   viewer.append(slot.querySelector('.preview'))
@@ -41,8 +26,8 @@ function expandPreview(){
 
 function markProjects(){
   picker.forEach((button,i)=>button.classList.toggle('related',!!selectedTech&&usesSkill(p.projects[i],selectedTech)))
-  $$('#feature .tags button').forEach(button=>button.setAttribute('aria-pressed',button.textContent===selectedTech))
-  const jump=card.querySelector('.skill-jump')
+  panels[currentProject].querySelectorAll('.tags button').forEach(button=>button.setAttribute('aria-pressed',button.textContent===selectedTech))
+  const jump=panels[currentProject].querySelector('.skill-jump')
   jump.hidden=!selectedTech
   if(!selectedTech)return
   const count=picker.filter(b=>b.classList.contains('related')).length
@@ -53,37 +38,39 @@ function selectProject(i,direction=Math.sign(i-currentProject)){
   if(viewer.open)viewer.close()
   restorePreview()
   const project=p.projects[i]
+  if(currentProject>=0){
+    const previous=panels[currentProject]
+    previous.querySelector('.preview-slot').replaceChildren()
+    previous.querySelector('.expand-preview')?.remove()
+  }
   currentProject=i
   if(selectedTech&&!usesSkill(project,selectedTech))selectedTech=''
   picker.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
   $('#projects').style.setProperty('--hue',project.hue??165)
   card.style.setProperty('--entry',direction*36+'px')
   card.style.transform=''
-  card.innerHTML=`<div class="project-content">
-  <div class="detail"><div>
-  <small>${esc(project.category)} <b>·</b> ${esc(project.status)}</small>
-  <h3 id="project-title" aria-live="polite">${esc(project.name)}</h3><p>${esc(project.description)}</p>
-  <div class="tags">${project.stack.map(tech=>`<button title="Find projects using ${esc(tech)}">${esc(tech)}</button>`).join('')}</div>
-  <a hidden class="skill-jump" href="#skills"></a>
-  </div><div class="preview-slot"><div class="preview"></div></div></div>
-  ${project.notes?`<details><summary>Behind the build</summary>
-    <div><h4>Challenge</h4><p>${esc(project.notes[0])}</p><h4>Approach</h4><p>${esc(project.notes[1])}</p></div></details>`:''}
-  <div class="actions">${action(project.demo,project.demoLabel||'Live demo','up')}${action(project.source,'Source code','github')}</div></div>`
-  mountPreview(project,card.querySelector('.preview'))
-  if(card.querySelector('.preview')){
+  const panel=panels[i]
+  for(const item of panels)item.hidden=item!==panel
+  card.setAttribute('aria-labelledby','project-title-'+i)
+  const slot=panel.querySelector('.preview-slot')
+  slot.innerHTML='<div class="preview"></div>'
+  slot.hidden=false
+  panel.querySelector('details')?.removeAttribute('open')
+  mountPreview(project,panel.querySelector('.preview'))
+  if(panel.querySelector('.preview')){
     const expand=document.createElement('button')
     expand.className='outline expand-preview'
     expand.setAttribute('aria-haspopup','dialog')
     expand.innerHTML=icon('expand')+'Expand preview'
     expand.onclick=expandPreview
-    card.querySelector('.actions').prepend(expand)
-  }else card.querySelector('.preview-slot').remove()
-  card.querySelectorAll('.tags button').forEach(button=>button.onclick=()=>{
+    panel.querySelector('.actions').prepend(expand)
+  }else slot.hidden=true
+  panel.querySelectorAll('.tags button').forEach(button=>button.onclick=()=>{
     selectedTech=selectedTech===button.textContent?'':button.textContent
     highlight(selectedTech||$('.groups button').dataset.skill)
     markProjects()
   })
-  card.querySelector('.skill-jump').onclick=()=>{
+  panel.querySelector('.skill-jump').onclick=()=>{
     highlight(selectedTech)
     $('.groups [aria-pressed=true]')?.focus({preventScroll:true})
   }
@@ -150,52 +137,10 @@ card.onpointermove=e=>{
   card.style.setProperty('--shine',x*100+'%')
 }
 card.onpointerleave=()=>{card.style.transform='';card.style.removeProperty('--shine')}
-section(2,'Experience',`<div class="filters">${['All','Work','Volunteer'].map((x,i)=>`<button aria-pressed="${!i}">${x}</button>`).join('')}</div>
-${p.experience.map(([date,role,org,type,body,location])=>`<article class="job" data-type="${esc(type)}">
-  <small>${esc(date)}${location?`<span>${esc(location)}</span>`:''}</small><div><h3>${esc(role)}</h3><strong>${esc(org)} · ${esc(type)}</strong><p>${esc(body)}</p></div></article>`).join('')}`)
 $$('.filters button').forEach(btn=>btn.onclick=()=>{
   $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
   $$('.job').forEach(j=>j.hidden=btn.textContent!=='All'&&j.dataset.type!==btn.textContent)
 })
-section(3,'Education',`<div class="studies">${p.education.map(e=>`
-  <article>
-    <small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 9 12 4 23 9 12 14Z M5 11v6q7 5 14 0v-6 M23 9v7"/></svg>${esc(e.dates)}</small>
-    <h3>${esc(e.program)}</h3><p>${esc(e.school)}</p>
-    ${e.award?`<strong class="academic-award"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10 4 2h5l3 5 3-5h5l-5 8"/><circle cx="12" cy="15.5" r="6.5"/><circle cx="12" cy="15.5" r="3"/></svg>${esc(e.award)}</strong>`:''}
-    <div class="tags">${tags(e.subjects)}</div>
-    ${e.highlight?`<details><summary>Course project</summary><p>${esc(e.highlight)}</p></details>`:''}
-  </article>`).join('')}</div>`)
-function certificateSeal(index){
-  const turns=5+index%5
-  const loops=Array.from({length:16},(_,j)=>
-    `<ellipse rx="${37+j*.8}" ry="${15+j*.52}" transform="rotate(${j*180/turns})"/>`).join('')
-  return `<svg class="cert-seal" aria-hidden="true" viewBox="-54 -54 108 108">
-    <g>${loops}</g><path fill="currentColor" stroke="none" d="M0-11Q1-1 10 0Q1 1 0 11Q-1 1-10 0Q-1-1 0-11"/>
-  </svg>`
-}
-section(4,'Certificates',`<div class="gallery" role="region" aria-roledescription="carousel" aria-label="Certificates">
-<div class="gallery-tools">
-  <button data-move="-1" aria-label="Move certificates left">${icon('left')}</button>
-  <button class="autoplay"></button>
-  <button data-move="1" aria-label="Move certificates right">${icon('right')}</button>
-</div>
-<div class="tiles">${p.certificates.map(([title,org,date,url,skill],i)=>`
-<article aria-label="${i+1} of ${p.certificates.length}">
-<h3>${esc(title)}${certificateSeal(i)}</h3><p>${esc(org)} <span>·</span> ${esc(date)}</p>
-<button class="document" aria-haspopup="dialog" aria-label="Enlarge ${esc(title)}"><img alt="" draggable="false"><span>${icon('up')}</span></button>
-<div class="cert-actions">
-${skill?`<a href="#skills" data-skill="${esc(skill)}">Explore ${esc(skill)} ${icon('down')}</a>`:''}
-${url?action(url,'Credential','up'):`<button class="outline enlarge" aria-haspopup="dialog">View ${icon('up')}</button>`}
-</div></article>`).join('')}</div></div>`)
-
-section(5,'Skills',`<p class="guide">Pick a skill to see where I used it.</p>
-<div class="weave">
-  <div class="groups">${Object.entries(p.skills).map(([group,items])=>`
-    <div><h3>${esc(group)}</h3><div class="tags">${items.map(skill=>`<button data-skill="${esc(skill)}">${esc(skill)}</button>`).join('')}</div></div>`).join('')}
-  </div>
-  <svg class="threads" aria-hidden="true"></svg>
-  <div class="examples"><small role="status"></small>${p.projects.map((item,i)=>`<a href="${projectHashes[i]}" data-project="${i}"><small>${number(i)}</small>${esc(item.name)}${icon('up')}</a>`).join('')}</div>
-</div>`)
 function connect(){
   const field=$('.weave')
   const svg=$('.threads')

@@ -59,7 +59,8 @@ The page runs on HTML, CSS and vanilla JavaScript. It ships without a framework,
 | --- | --- |
 | [data.js](data.js) | Shared profile, project, education, experience, certificate and skill data |
 | [index.html](index.html) · [app.js](app.js) · [style.css](style.css) | Static introduction, navigation, themes, counters and CV |
-| [sections.js](sections.js) · [sections.css](sections.css) | Section rendering, project routing, filters and skill connections |
+| [markup.js](markup.js) · [build.cjs](build.cjs) | Shared templates for local preview and the full static HTML in `dist/index.html` |
+| [sections.js](sections.js) · [sections.css](sections.css) | Project routing, filters and skill connections |
 | [previews.js](previews.js) · [showcase.css](showcase.css) | Interactive project previews and expanded view |
 | [certificates.js](certificates.js) · [certificates.css](certificates.css) | Carousel, touch controls, SVG artwork and certificate viewer |
 | [contact.js](contact.js) · [contact.css](contact.css) | Contact cards, form submission and terminal |
@@ -91,7 +92,9 @@ The build reads `searchDescription`, `siteUrl`, `shareImage` and the public prof
 
 To refresh the card after a branding change, run `node sync-profile.cjs` and `node docs/share.cjs` from the repository root. Capture `test-output/share.html` in Chrome at 1200 × 630, scale factor 1, and save the result at the configured image path. Check the crop before committing.
 
-Run `node build.cjs` and `node check-seo.cjs` before publishing. Keep both Google ownership proofs for this site. If adapting the project for another domain, replace the verification file, its build reference and the verification meta tag with your own.
+Run `node build.cjs` and `node check-seo.cjs` before publishing. The build reads `data.js` and includes all projects, experience, education, certificates, skills and contact details in the initial HTML. JavaScript activates the selected project and attaches the interactive controls. Edit the source files directly because the next build overwrites generated files in `dist/`.
+
+Keep both Google ownership proofs for this site. If adapting the project for another domain, replace the verification file, its build reference and the verification meta tag with your own.
 
 ## Attribution and reuse
 

@@ -185,7 +185,23 @@
 <link rel="stylesheet" href="contact.css">
 <link rel="stylesheet" href="showcase.css">
 <link rel="stylesheet" href="certificates.css">
+<noscript>
+  <style>
+    #theme,#menu,#shell,#copy,.picker,.filters,.gallery-tools,.preview-slot,.guide,.threads,.examples,.enlarge,.document span{display:none}
+    .projects,.weave,#feature .detail,#feature .project-content[hidden]{display:block}
+    #feature{transform:none}
+    .project-content+.project-content{border-top:1px solid var(--line);margin-top:24px;padding-top:24px}
+    .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;overflow:visible;touch-action:auto;cursor:auto}
+    .tiles article{grid-area:auto}
+    .tiles .document,.groups button,#feature .tags button{pointer-events:none}
+    .channels .channel-face{transform:none}
+    #nav{display:flex;position:static;flex-wrap:wrap;gap:10px;visibility:visible;opacity:1;transform:none;pointer-events:auto}
+    header{position:static}
+    header .bar{height:auto;flex-wrap:wrap;padding-block:12px}
+  </style>
+</noscript>
 <script defer src="data.js"></script>
+<script defer src="markup.js"></script>
 <script defer src="app.js"></script>
 <script defer src="previews.js"></script>
 <script defer src="sections.js"></script>
@@ -197,7 +213,7 @@
 <a href="#home" class="skip">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><img src="zn.svg" width="60" height="42" alt="ZN"><span>Zain Nadeem</span></a>
-<nav id="nav" aria-label="Main"></nav>
+<nav id="nav" aria-label="Main"><!-- navigation --></nav>
 <div class="tools">
 <button id="theme" aria-label="Switch theme"></button>
 <button id="shell" aria-label="Open terminal" title="Terminal (Ctrl + K)"></button>
@@ -218,8 +234,8 @@
 <h2>Mobile &amp; Web Developer | AI Engineer</h2>
 <p>I build mobile and web apps, from the screens people tap to the APIs and AI models behind them. I’m studying computer science at COMSATS University Islamabad.</p>
 <div class="actions"><a class="primary" href="#projects">Explore projects <i data-i="up"></i></a>
-<a class="outline cv">Download CV <i data-i="download"></i></a></div>
-<div class="social"></div>
+<a class="outline cv" download>Download CV <i data-i="download"></i></a></div>
+<div class="social"><!-- social --></div>
 </div>
 <div class="portrait">
   <svg width="0" height="0" aria-hidden="true" class="mask-def">
@@ -236,7 +252,9 @@
     <path pathLength="1" d="M14 29Q3 22 31 17L87 8Q61 27 16 64Q46 51 93 51M66 39Q60 33 50 47T68 39Q60 57 83 37Q73 57 99 35L92 48Q119 20 111 40Q106 54 157 25M84 29l3-4M35 76Q75 57 169 48"/>
   </svg>
 </div>
-<div class="stats"></div>
+<div class="stats"><!-- stats --></div>
 </div></section>
+<!-- sections -->
 </main>
+<!-- footer -->
 </body></html>
