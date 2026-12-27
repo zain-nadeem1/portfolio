@@ -37,7 +37,7 @@ const site = {
 }
 const page = {
   '@type':'ProfilePage',...ref('profile'),name:title,description,url:url?.href,
-  isPartOf:ref('website'),mainEntity:person,inLanguage:'en',
+  isPartOf:ref('website'),mainEntity:person,author:ref('person'),inLanguage:'en',
   mentions:p.projects.map(project=>({
     '@type':'SoftwareSourceCode',...ref('projects/'+project.slug),
     name:project.name,codeRepository:project.source||undefined,
@@ -57,6 +57,8 @@ const meta = [
   '<meta name="twitter:card" content="'+(p.shareImage?'summary_large_image':'summary')+'">'
 ]
 if(url)meta.push('<link rel="canonical" href="'+escape(url.href)+'">','<meta property="og:url" content="'+escape(url.href)+'">')
+// Use the same identity links as Person.sameAs without adding visible navigation.
+for(const account of accounts)meta.push('<link rel="me" href="'+escape(account)+'">')
 for(const [key,value] of Object.entries({title,description,image,'image:alt':image&&imageAlt})){
   if(value)meta.push(
     '<meta property="og:'+key+'" content="'+escape(value)+'">',
