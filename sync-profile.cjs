@@ -38,6 +38,10 @@ const site = {
 const page = {
   '@type':'ProfilePage',...ref('profile'),name:title,description,url:url?.href,
   isPartOf:ref('website'),mainEntity:person,author:ref('person'),inLanguage:'en',
+  primaryImageOfPage:person.image ? {
+    '@type':'ImageObject',url:person.image,contentUrl:person.image,
+    name:p.name,caption:'Portrait of '+fullName
+  } : undefined,
   mentions:p.projects.map(project=>({
     '@type':'SoftwareSourceCode',...ref('projects/'+project.slug),
     name:project.name,codeRepository:project.source||undefined,

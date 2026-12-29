@@ -33,5 +33,12 @@ if(profile.cv)html=html.replace('class="outline cv" download',()=>`class="outlin
 fs.writeFileSync(path.join(output,'index.html'),html)
 const url = new URL(profile.siteUrl)
 fs.writeFileSync(path.join(output, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + new URL('sitemap.xml', url) + '\n')
-fs.writeFileSync(path.join(output, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url.href}</loc></url></urlset>\n`)
+const portrait = profile.photo ? new URL(profile.photo, url).href : null
+fs.writeFileSync(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>${esc(url.href)}</loc>${portrait ? `
+    <image:image><image:loc>${esc(portrait)}</image:loc></image:image>` : ''}
+  </url>
+</urlset>
+`)

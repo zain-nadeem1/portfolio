@@ -42,7 +42,16 @@ assert.equal(page.mainEntity.name,p.fullName||p.name)
 if(p.fullName && p.fullName!==p.name) assert.equal(page.mainEntity.alternateName,p.name)
 assert.ok(head.includes('<title>'+esc(p.name)+' — '))
 assert.ok(head.includes('<meta name="author" content="'+esc(p.name)+'">'))
-assert.equal(page.mainEntity.image,absolute(p.photo))
+if(p.photo){
+  const portrait = absolute(p.photo)
+  assert.equal(page.mainEntity.image,portrait)
+  assert.equal(page.primaryImageOfPage.contentUrl,portrait)
+  assert.equal(page.primaryImageOfPage.name,p.name)
+  const hero = main.match(/<div class="picture">(<img [^>]+>)/)[1]
+  assert.ok(hero.includes('src="'+esc(p.photo)+'"'))
+  assert.ok(hero.includes('alt="'+esc(p.fullName||p.name)+'"'))
+  assert.ok(read('sitemap.xml').toString().includes('<image:loc>'+esc(portrait)+'</image:loc>'))
+}
 assert.deepEqual(page.mainEntity.sameAs,[p.github,p.linkedin,p.aboutMe].filter(Boolean))
 const profiles = Array.from(head.matchAll(/<link rel="me" href="([^"]+)">/g), match=>match[1])
 assert.deepEqual(profiles,page.mainEntity.sameAs.map(esc))
